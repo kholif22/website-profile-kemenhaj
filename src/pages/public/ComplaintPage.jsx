@@ -10,7 +10,7 @@ export default function ComplaintPage() {
   const { settings } = useSiteSettings();
   useSEO({
     title: 'Pusat Informasi & Pengaduan',
-    description: 'Sampaikan pengaduan, pertanyaan, atau laporan pelayanan haji dan umrah kepada PLHUT Kabupaten Magetan.',
+    description: 'Sampaikan pengaduan, pertanyaan, atau laporan pelayanan haji dan umrah kepada Kementerian Haji dan Umrah Kabupaten Magetan.',
     url: '/pengaduan',
   });
   const [faqs, setFaqs] = useState([]);
@@ -96,14 +96,14 @@ export default function ComplaintPage() {
 
           {/* Kolom Kiri: Formulir Pengaduan (7 kolom) */}
           <div className="lg:col-span-7">
-            <div className="card p-6 md:p-8">
-              <div className="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100">
-                <div className="w-10 h-10 rounded-xl flex items-center justify-center text-black" style={{ background: 'var(--color-gold)' }}>
+            <div className="rounded-2xl border border-border bg-white p-6 shadow-card md:p-8">
+              <div className="mb-6 flex items-center gap-3 border-b border-border pb-4">
+                <div className="w-10 h-10 rounded-xl flex items-center justify-center text-dark" style={{ background: 'var(--color-gold)' }}>
                   <MessageSquare size={20} />
                 </div>
                 <div>
-                  <h2 className="text-lg md:text-xl font-bold text-black">Formulir Pertanyaan & Pengaduan</h2>
-                  <p className="text-xs text-gray-500">Sampaikan keluhan, pertanyaan, atau masukan Anda</p>
+                  <h2 className="text-lg md:text-xl font-bold text-dark">Formulir Pertanyaan & Pengaduan</h2>
+                  <p className="text-xs text-text">Sampaikan keluhan, pertanyaan, atau masukan Anda</p>
                 </div>
               </div>
 
@@ -112,11 +112,11 @@ export default function ComplaintPage() {
                   <CheckCircle2 size={48} className="text-green-600 mx-auto mb-3" />
                   <h3 className="text-lg font-bold text-green-900 mb-1">Pengaduan Berhasil Terkirim</h3>
                   <p className="text-xs text-green-800 mb-4">
-                    Terima kasih atas laporan Anda. Petugas PLHUT akan segera menindaklanjuti.
+                    Terima kasih atas laporan Anda. Petugas Kementerian Haji dan Umrah akan segera menindaklanjuti.
                   </p>
                   <div className="inline-block px-4 py-2 bg-white rounded-xl border border-green-300 mb-6">
-                    <span className="text-[11px] text-gray-500 block">Nomor Referensi Anda:</span>
-                    <strong className="text-base text-black tracking-wide font-mono">{submittedRef}</strong>
+                    <span className="text-[11px] text-text block">Nomor Referensi Anda:</span>
+                    <strong className="text-base text-dark tracking-wide font-mono">{submittedRef}</strong>
                   </div>
                   <div>
                     <button
@@ -158,7 +158,7 @@ export default function ComplaintPage() {
                       <option value="Pelayanan Haji">Pelayanan Haji</option>
                       <option value="Pelayanan Umrah">Pelayanan Umrah & Pengawasan PPIU</option>
                       <option value="Bimbingan Manasik">Bimbingan Manasik</option>
-                      <option value="Fasilitas & Loket PLHUT">Fasilitas & Loket PLHUT</option>
+                      <option value="Fasilitas & Loket Kementerian Haji dan Umrah">Fasilitas & Loket Kementerian Haji dan Umrah</option>
                       <option value="Lainnya">Lainnya / Pertanyaan Umum</option>
                     </select>
                   </FormGroup>
@@ -183,16 +183,16 @@ export default function ComplaintPage() {
                     />
                   </FormGroup>
 
-                  <div className="mb-6 p-4 rounded-xl bg-stone-50 border border-stone-200">
+                  <div className="mb-6 rounded-xl border border-border bg-theme-light p-4">
                     <label className="flex items-start gap-3 cursor-pointer">
                       <input
                         type="checkbox"
                         checked={formData.data_consent}
                         onChange={(e) => setFormData({ ...formData, data_consent: e.target.checked })}
-                        className="mt-1 h-4 w-4 rounded text-yellow-600 focus:ring-yellow-500"
+                        className="mt-1 h-4 w-4 rounded accent-primary"
                       />
-                      <span className="text-xs text-gray-700 leading-relaxed">
-                        Saya menyatakan data yang saya kirimkan adalah benar dan bersedia dihubungi oleh petugas resmi PLHUT Kabupaten Magetan untuk keperluan verifikasi dan tindak lanjut laporan.
+                      <span className="text-xs leading-relaxed text-text">
+                        Saya menyatakan data yang saya kirimkan adalah benar dan bersedia dihubungi oleh petugas resmi Kementerian Haji dan Umrah Kabupaten Magetan untuk keperluan verifikasi dan tindak lanjut laporan.
                       </span>
                     </label>
                     {errors.data_consent && (
@@ -215,51 +215,51 @@ export default function ComplaintPage() {
           {/* Kolom Kanan: Pusat Informasi, Jam Kerja & FAQ (5 kolom) */}
           <div className="lg:col-span-5 space-y-6">
             {/* Info Jam & Kontak */}
-            <div className="card p-6 md:p-8">
-              <h3 className="font-bold text-base text-black mb-4 flex items-center gap-2">
-                <Clock size={18} className="text-yellow-600" /> Jam Pelayanan Tatap Muka
+            <div className="rounded-2xl border border-border bg-white p-6 shadow-card md:p-8">
+              <h3 className="mb-4 flex items-center gap-2 text-base font-semibold text-dark">
+                <Clock size={18} className="text-primary-dark" aria-hidden="true" /> Jam Pelayanan Tatap Muka
               </h3>
-              <p className="text-xs text-gray-600 mb-4 leading-relaxed">
-                Anda juga dapat berkonsultasi langsung di meja informasi gedung PLHUT:
+              <p className="mb-4 text-xs leading-relaxed text-text">
+                Anda juga dapat berkonsultasi langsung di meja informasi gedung Kementerian Haji dan Umrah:
               </p>
-              <div className="space-y-2 text-xs text-gray-700">
-                <div className="p-3 rounded-lg bg-stone-50 border border-stone-200">
-                  <span className="font-semibold block text-black">Waktu Operasional:</span>
+              <div className="space-y-2 text-xs text-text">
+                <div className="rounded-lg border border-border bg-theme-light p-3">
+                  <span className="block font-semibold text-dark">Waktu Operasional:</span>
                   <span>{settings.site_hours}</span>
                 </div>
-                <div className="p-3 rounded-lg bg-stone-50 border border-stone-200">
-                  <span className="font-semibold block text-black">Nomor WhatsApp Resmi:</span>
+                <div className="rounded-lg border border-border bg-theme-light p-3">
+                  <span className="block font-semibold text-dark">Nomor WhatsApp Resmi:</span>
                   <span>{settings.site_phone}</span>
                 </div>
-                <div className="p-3 rounded-lg bg-stone-50 border border-stone-200">
-                  <span className="font-semibold block text-black">Email Pengaduan:</span>
+                <div className="rounded-lg border border-border bg-theme-light p-3">
+                  <span className="block font-semibold text-dark">Email Pengaduan:</span>
                   <span>{settings.site_email}</span>
                 </div>
               </div>
             </div>
 
             {/* Keamanan Data */}
-            <div className="card p-6 border-l-4 border-yellow-600">
+            <div className="rounded-2xl border border-border border-l-4 border-l-primary bg-white p-6 shadow-card">
               <div className="flex items-start gap-3">
-                <ShieldCheck size={22} className="text-yellow-600 flex-shrink-0 mt-0.5" />
-                <div className="text-xs text-gray-700 leading-relaxed">
-                  <strong className="block text-black mb-1">Perlindungan Data Pribadi:</strong>
-                  Identitas pelapor dan nomor kontak hanya dapat diakses oleh petugas administrator resmi Kementerian Agama dan tidak dipublikasikan ke publik.
+                <ShieldCheck size={22} className="mt-0.5 flex-shrink-0 text-primary-dark" aria-hidden="true" />
+                <div className="text-xs leading-relaxed text-text">
+                  <strong className="mb-1 block text-dark">Perlindungan Data Pribadi:</strong>
+                  Identitas pelapor dan nomor kontak hanya dapat diakses oleh petugas administrator resmi Kementerian Haji dan Umrah dan tidak dipublikasikan ke publik.
                 </div>
               </div>
             </div>
 
             {/* Quick FAQs */}
-            <div className="card p-6">
-              <h3 className="font-bold text-base text-black mb-4 flex items-center gap-2">
-                <HelpCircle size={18} className="text-yellow-600" /> FAQ Singkat
+            <div className="rounded-2xl border border-border bg-white p-6 shadow-card">
+              <h3 className="mb-4 flex items-center gap-2 text-base font-semibold text-dark">
+                <HelpCircle size={18} className="text-primary-dark" aria-hidden="true" /> FAQ Singkat
               </h3>
               {loadingFaqs ? (
                 <LoadingSpinner text="Memuat FAQ..." />
               ) : faqs.length > 0 ? (
                 <Accordion items={faqs.slice(0, 4).map((f) => ({ question: f.question, answer: f.answer }))} />
               ) : (
-                <p className="text-xs text-gray-500">FAQ belum tersedia.</p>
+                <p className="text-xs text-text">FAQ belum tersedia.</p>
               )}
             </div>
           </div>

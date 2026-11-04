@@ -12,7 +12,7 @@ export default function ActivityLogPage() {
   const [totalPages, setTotalPages] = useState(1);
 
   useEffect(() => {
-    document.title = 'Riwayat Aktivitas Petugas - PLHUT Admin';
+    document.title = 'Riwayat Aktivitas Petugas - Kementerian Haji dan Umrah';
     fetchLogs(page);
   }, [page]);
 
@@ -33,8 +33,8 @@ export default function ActivityLogPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-bold text-black">Audit Trail & Riwayat Aktivitas</h1>
-        <p className="text-xs text-gray-500">Log pencatatan tindakan dan perubahan data oleh administrator</p>
+        <h1 className="text-xl font-bold text-dark">Audit Trail & Riwayat Aktivitas</h1>
+        <p className="text-xs text-text">Log pencatatan tindakan dan perubahan data oleh administrator</p>
       </div>
 
       <div className="card overflow-hidden">
@@ -61,16 +61,16 @@ export default function ActivityLogPage() {
               <tbody>
                 {logs.map((item) => (
                   <tr key={item.id}>
-                    <td className="text-xs text-gray-600 whitespace-nowrap">
+                    <td className="text-xs text-text whitespace-nowrap">
                       {formatDateTime(item.created_at)}
                     </td>
                     <td>
                       <div className="flex items-center gap-1.5">
-                        <User size={13} className="text-yellow-600" />
-                        <span className="font-semibold text-xs text-black">{item.user_name || 'Petugas'}</span>
+                        <User size={13} className="text-primary-dark" />
+                        <span className="font-semibold text-xs text-dark">{item.user_name || 'Petugas'}</span>
                       </div>
                     </td>
-                    <td className="text-xs text-gray-800 font-medium">
+                    <td className="text-xs text-dark font-medium">
                       {item.action}
                     </td>
                     <td>
@@ -78,7 +78,7 @@ export default function ActivityLogPage() {
                         {item.entity_type || '-'}
                       </span>
                     </td>
-                    <td className="text-xs text-gray-500 max-w-xs truncate">
+                    <td className="text-xs text-text max-w-xs truncate">
                       {item.entity_title || '-'}
                     </td>
                   </tr>

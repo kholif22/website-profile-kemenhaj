@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-const SITE_NAME = 'PLHUT Kabupaten Magetan';
+const SITE_NAME = 'Kementerian Haji dan Umrah Kabupaten Magetan';
 const DEFAULT_DESCRIPTION = 'Informasi resmi pelayanan haji dan umrah Kabupaten Magetan: pendaftaran, manasik, pengumuman, berita, dan pengaduan masyarakat.';
 const MANAGED_ATTR = 'data-seo-managed';
 
@@ -47,7 +47,7 @@ export function useSEO({
 } = {}) {
   useEffect(() => {
     const fullTitle = title
-      ? (appendSiteName && !title.includes('PLHUT') ? `${title} - ${SITE_NAME}` : title)
+      ? (appendSiteName && !title.includes('Kementerian Haji dan Umrah') ? `${title} - ${SITE_NAME}` : title)
       : SITE_NAME;
 
     const canonicalUrl = toAbsoluteUrl(url || `${window.location.origin}${window.location.pathname}`);

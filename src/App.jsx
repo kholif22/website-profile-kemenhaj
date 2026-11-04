@@ -38,6 +38,7 @@ const ActivityLogPage = lazy(() => import('./pages/admin/ActivityLogPage'));
 const UserManagePage = lazy(() => import('./pages/admin/UserManagePage'));
 const SiteSettingsPage = lazy(() => import('./pages/admin/SiteSettingsPage'));
 const ProfileManagePage = lazy(() => import('./pages/admin/ProfileManagePage'));
+const HeroSlidePage = lazy(() => import('./pages/admin/HeroSlidePage'));
 
 // Protected Route Component
 function ProtectedAdminRoute({ children }) {
@@ -147,6 +148,7 @@ export default function App() {
               >
                 <Route index element={<DashboardPage />} />
                 <Route path="profil" element={<RequireAdmin><ProfileManagePage /></RequireAdmin>} />
+                <Route path="slider" element={<RequireAdmin><HeroSlidePage /></RequireAdmin>} />
                 <Route path="berita" element={<NewsManagePage />} />
                 <Route path="pengumuman" element={<AnnouncementPage />} />
                 <Route path="agenda" element={<AgendaPage />} />

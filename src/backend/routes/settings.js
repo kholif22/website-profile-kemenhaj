@@ -9,6 +9,7 @@ const router = express.Router();
 
 // Foto profil yang boleh diunggah melalui endpoint ini.
 const PROFILE_PHOTO_KEYS = ['profile_office_photo', 'site_welcome_photo'];
+const PROFILE_PHOTO_KEY_SET = new Set(PROFILE_PHOTO_KEYS);
 
 // GET /api/settings (public — returns all key-value pairs as object)
 router.get('/', async (req, res) => {
@@ -34,6 +35,10 @@ router.put('/', authenticateToken, requireAdmin, async (req, res) => {
       return res.status(400).json({ error: 'Body harus berupa objek key-value.' });
     }
     for (const [key, value] of Object.entries(updates)) {
+      // Foto hanya boleh berubah lewat endpoint upload/hapus foto. Dengan
+      // begitu, formulir teks yang sudah usang (mis. dibuka di tab lain) tidak
+      // dapat mengembalikan foto lama dan membuat Beranda & Profil berbeda.
+      if (PROFILE_PHOTO_KEY_SET.has(key)) continue;
       await db.run(
         `INSERT INTO site_settings (setting_key, setting_value, updated_at)
          VALUES (?, ?, CURRENT_TIMESTAMP)

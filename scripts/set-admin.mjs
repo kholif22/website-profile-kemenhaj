@@ -43,7 +43,7 @@ if (existing) {
 } else {
   const result = await db.run(
     `INSERT INTO users (name, username, email, password_hash, role, is_active) VALUES (?, ?, ?, ?, 'admin', 1)`,
-    ['Administrator PLHUT', username, email, hash]
+    ['Administrator Kementerian Haji dan Umrah', username, email, hash]
   );
   console.log(`Akun admin dibuat (id=${result.lastID}, email=${email}${username ? `, username=${username}` : ''}).`);
 }

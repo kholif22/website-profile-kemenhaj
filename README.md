@@ -1,7 +1,7 @@
-# PUSAT LAYANAN HAJI DAN UMRAH TERPADU (PLHUT) KABUPATEN MAGETAN
+# KEMENTERIAN HAJI DAN UMRAH KABUPATEN MAGETAN
 ## Website Profil Resmi dan Dashboard Pelayanan Digital
 
-Website resmi profil instansi, pusat informasi, dan dashboard pelayanan digital **Pusat Layanan Haji dan Umrah Terpadu (PLHUT) Kantor Kementerian Agama Kabupaten Magetan**.
+Website resmi profil instansi, pusat informasi, dan dashboard pelayanan digital **Kementerian Haji dan Umrah Kabupaten Magetan**.
 
 ---
 
@@ -31,7 +31,7 @@ Website resmi profil instansi, pusat informasi, dan dashboard pelayanan digital 
    - Footer informatif dengan alamat, jam layanan, dan tautan resmi.
 
 2. **Profil Instansi (`/profil`):**
-   - Sejarah singkat dan gambaran umum berdirinya PLHUT Magetan.
+   - Sejarah singkat dan gambaran umum berdirinya Kementerian Haji dan Umrah.
    - Visi dan Misi penyelenggaraan pelayanan ibadah haji.
    - Tugas dan fungsi pelayanan satu atap (One Stop Service).
    - Struktur penanggung jawab dan unit layanan aktif.

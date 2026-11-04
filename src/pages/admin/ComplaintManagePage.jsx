@@ -35,7 +35,7 @@ export default function ComplaintManagePage() {
   const [exporting, setExporting] = useState(false);
 
   useEffect(() => {
-    document.title = 'Pengaduan Masyarakat - PLHUT Admin';
+    document.title = 'Pengaduan Masyarakat - Kementerian Haji dan Umrah';
     fetchComplaints();
   }, [page, statusFilter, dateFrom, dateTo, appliedSearch, refreshKey]);
 
@@ -97,7 +97,7 @@ export default function ComplaintManagePage() {
       const filenameMatch = disposition.match(/filename="?([^";]+)"?/i);
       const stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15);
       const filename = filenameMatch?.[1]
-        || `${exportFormat === 'xlsx' ? 'pengaduan' : 'laporan-pengaduan'}-plhut-${stamp}.${exportFormat}`;
+        || `${exportFormat === 'xlsx' ? 'pengaduan' : 'laporan-pengaduan'}-kemenhaj-${stamp}.${exportFormat}`;
 
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
@@ -164,8 +164,8 @@ export default function ComplaintManagePage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-bold text-black">Pusat Pengaduan & Pertanyaan Masyarakat</h1>
-        <p className="text-xs text-gray-500">Tindak lanjuti aspirasi dan pengaduan layanan secara terpadu</p>
+        <h1 className="text-xl font-bold text-dark">Pusat Pengaduan & Pertanyaan Masyarakat</h1>
+        <p className="text-xs text-text">Tindak lanjuti aspirasi dan pengaduan layanan secara terpadu</p>
       </div>
 
       {/* Filter and Search Bar */}
@@ -180,7 +180,7 @@ export default function ComplaintManagePage() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
-              <Search size={15} className="absolute left-3 top-2.5 text-gray-400" />
+              <Search size={15} className="absolute left-3 top-2.5 text-text-light" />
             </div>
 
             <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
@@ -212,7 +212,7 @@ export default function ComplaintManagePage() {
             </div>
           </div>
 
-          <div className="flex flex-col lg:flex-row lg:items-end gap-3 border-t border-gray-100 pt-3">
+          <div className="flex flex-col lg:flex-row lg:items-end gap-3 border-t border-border pt-3">
             <div className="w-full sm:w-44">
               <label htmlFor="complaint-date-from" className="input-label">Dari Tanggal</label>
               <input
@@ -241,7 +241,7 @@ export default function ComplaintManagePage() {
               >
                 <RotateCcw size={13} /> Reset
               </button>
-              <span className="text-[11px] font-medium text-gray-500">
+              <span className="text-[11px] font-medium text-text">
                 {loading ? 'Menghitung...' : `${total} laporan sesuai filter`}
               </span>
             </div>
@@ -277,20 +277,20 @@ export default function ComplaintManagePage() {
                 {complaints.map((item) => (
                   <tr key={item.id}>
                     <td>
-                      <span className="font-mono font-bold text-xs text-black">{item.reference_number}</span>
+                      <span className="font-mono font-bold text-xs text-dark">{item.reference_number}</span>
                     </td>
-                    <td className="text-xs text-gray-500 whitespace-nowrap">
+                    <td className="text-xs text-text whitespace-nowrap">
                       {formatDate(item.created_at)}
                     </td>
                     <td>
-                      <strong className="block text-black font-semibold text-xs">{item.reporter_name}</strong>
-                      <span className="text-[11px] text-gray-500">{item.contact}</span>
+                      <strong className="block text-dark font-semibold text-xs">{item.reporter_name}</strong>
+                      <span className="text-[11px] text-text">{item.contact}</span>
                     </td>
                     <td>
                       <span className="badge badge-gold text-[10px]">{item.category}</span>
                     </td>
                     <td>
-                      <span className="text-xs text-gray-800 line-clamp-1 font-medium">{item.subject}</span>
+                      <span className="text-xs text-dark line-clamp-1 font-medium">{item.subject}</span>
                     </td>
                     <td>
                       <span className={`badge ${complaintStatusClass[item.status]} text-[11px]`}>
@@ -325,27 +325,27 @@ export default function ComplaintManagePage() {
         {selectedItem && (
           <form onSubmit={handleStatusSubmit} className="space-y-5">
             {/* Header Laporan */}
-            <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div className="p-4 rounded-xl bg-theme-light border border-border flex flex-wrap items-center justify-between gap-3 text-xs">
               <div>
-                <span className="text-gray-500 block">Nomor Referensi:</span>
-                <strong className="font-mono text-sm text-black">{selectedItem.reference_number}</strong>
+                <span className="text-text block">Nomor Referensi:</span>
+                <strong className="font-mono text-sm text-dark">{selectedItem.reference_number}</strong>
               </div>
               <div>
-                <span className="text-gray-500 block">Waktu Masuk:</span>
-                <span className="font-medium text-black">{formatDateTime(selectedItem.created_at)}</span>
+                <span className="text-text block">Waktu Masuk:</span>
+                <span className="font-medium text-dark">{formatDateTime(selectedItem.created_at)}</span>
               </div>
               <div>
-                <span className="text-gray-500 block">Kategori:</span>
+                <span className="text-text block">Kategori:</span>
                 <span className="badge badge-gold">{selectedItem.category}</span>
               </div>
             </div>
 
             {/* Identitas Pelapor (Rahasia) */}
-            <div className="p-4 rounded-xl bg-yellow-50/60 border border-yellow-200 text-xs">
-              <div className="flex items-center gap-1.5 font-bold text-yellow-900 mb-2">
+            <div className="p-4 rounded-xl bg-theme-light border border-border-secondary text-xs">
+              <div className="flex items-center gap-1.5 font-bold text-primary-ink mb-2">
                 <ShieldCheck size={16} /> Identitas Pelapor (Data Terlindungi)
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-gray-700">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-text">
                 <div><strong>Nama:</strong> {selectedItem.reporter_name}</div>
                 <div><strong>Kontak:</strong> {selectedItem.contact}</div>
               </div>
@@ -353,22 +353,22 @@ export default function ComplaintManagePage() {
 
             {/* Isi Pesan */}
             <div>
-              <label className="text-xs font-bold text-black uppercase tracking-wider block mb-1">
+              <label className="text-xs font-bold text-dark uppercase tracking-wider block mb-1">
                 Subjek Laporan:
               </label>
-              <p className="text-sm font-semibold text-black mb-3">{selectedItem.subject}</p>
+              <p className="text-sm font-semibold text-dark mb-3">{selectedItem.subject}</p>
 
-              <label className="text-xs font-bold text-black uppercase tracking-wider block mb-1">
+              <label className="text-xs font-bold text-dark uppercase tracking-wider block mb-1">
                 Isi Lengkap Pesan / Aduan:
               </label>
-              <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 text-xs md:text-sm text-gray-800 leading-relaxed whitespace-pre-wrap">
+              <div className="p-4 rounded-xl bg-theme-light border border-border text-xs md:text-sm text-dark leading-relaxed whitespace-pre-wrap">
                 {selectedItem.message}
               </div>
             </div>
 
             {/* Form Perubahan Status & Catatan Petugas */}
-            <div className="pt-4 border-t border-gray-100 space-y-3">
-              <h4 className="font-bold text-xs uppercase text-black">Formulir Tindak Lanjut Petugas:</h4>
+            <div className="pt-4 border-t border-border space-y-3">
+              <h4 className="font-bold text-xs uppercase text-dark">Formulir Tindak Lanjut Petugas:</h4>
 
               <div>
                 <label className="input-label">Perbarui Status Laporan *</label>
@@ -386,7 +386,7 @@ export default function ComplaintManagePage() {
               </div>
 
               <div>
-                <label className="input-label">Catatan Internal Petugas (Hanya untuk Tim PLHUT)</label>
+                <label className="input-label">Catatan Internal Petugas (Hanya untuk Tim Kementerian Haji dan Umrah)</label>
                 <textarea
                   rows={3}
                   className="input-field text-xs font-sans"
@@ -397,7 +397,7 @@ export default function ComplaintManagePage() {
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-3 pt-3 border-t border-gray-100">
+            <div className="flex items-center justify-end gap-3 pt-3 border-t border-border">
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
@@ -425,9 +425,9 @@ export default function ComplaintManagePage() {
         size="lg"
       >
         <div className="space-y-5">
-          <div className="rounded-xl border border-stone-200 bg-stone-50 p-4 text-xs">
-            <p className="font-semibold text-black">{total} pengaduan akan diekspor</p>
-            <p className="text-gray-500 mt-1">
+          <div className="rounded-xl border border-border bg-theme-light p-4 text-xs">
+            <p className="font-semibold text-dark">{total} pengaduan akan diekspor</p>
+            <p className="text-text mt-1">
               Data mengikuti status, pencarian, dan rentang tanggal yang sedang aktif.
             </p>
           </div>
@@ -436,28 +436,28 @@ export default function ComplaintManagePage() {
             <p className="input-label">Format File</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <label className={`cursor-pointer rounded-xl border-2 p-4 transition-colors ${
-                exportFormat === 'xlsx' ? 'border-yellow-500 bg-yellow-50/60' : 'border-stone-200 hover:border-stone-300'
+                exportFormat === 'xlsx' ? 'border-primary bg-theme-light' : 'border-border hover:border-border'
               }`}>
-                <span className="flex items-center gap-2 text-sm font-semibold text-black">
+                <span className="flex items-center gap-2 text-sm font-semibold text-dark">
                   <input
                     type="radio"
                     name="export-format"
                     value="xlsx"
                     checked={exportFormat === 'xlsx'}
                     onChange={() => setExportFormat('xlsx')}
-                    className="accent-amber-600"
+                    className="accent-primary"
                   />
                   <FileSpreadsheet size={18} /> Excel (.xlsx)
                 </span>
-                <span className="block mt-2 text-[11px] text-gray-500">
+                <span className="block mt-2 text-[11px] text-text">
                   Arsip lengkap: seluruh kolom pengaduan, isi pesan, dan rekap status.
                 </span>
               </label>
 
               <label className={`cursor-pointer rounded-xl border-2 p-4 transition-colors ${
-                exportFormat === 'pdf' ? 'border-yellow-500 bg-yellow-50/60' : 'border-stone-200 hover:border-stone-300'
+                exportFormat === 'pdf' ? 'border-primary bg-theme-light' : 'border-border hover:border-border'
               }`}>
-                <span className="flex items-center gap-2 text-sm font-semibold text-black">
+                <span className="flex items-center gap-2 text-sm font-semibold text-dark">
                   <input
                     type="radio"
                     name="export-format"
@@ -467,19 +467,19 @@ export default function ComplaintManagePage() {
                       setExportFormat('pdf');
                       if (includeNotes) setIncludeMessage(true);
                     }}
-                    className="accent-amber-600"
+                    className="accent-primary"
                   />
                   <FileText size={18} /> PDF (.pdf)
                 </span>
-                <span className="block mt-2 text-[11px] text-gray-500">
+                <span className="block mt-2 text-[11px] text-text">
                   Laporan rekap siap cetak dengan kop instansi dan nomor halaman.
                 </span>
               </label>
             </div>
           </div>
 
-          <div className="space-y-3 rounded-xl border border-stone-200 p-4">
-            <label className="flex items-start gap-2 text-xs text-gray-700">
+          <div className="space-y-3 rounded-xl border border-border p-4">
+            <label className="flex items-start gap-2 text-xs text-text">
               <input
                 type="checkbox"
                 checked={includeNotes}
@@ -487,18 +487,18 @@ export default function ComplaintManagePage() {
                   setIncludeNotes(e.target.checked);
                   if (e.target.checked && exportFormat === 'pdf') setIncludeMessage(true);
                 }}
-                className="mt-0.5 accent-amber-600"
+                className="mt-0.5 accent-primary"
               />
               <span>
-                <strong className="text-black">Sertakan catatan internal petugas</strong>
-                <span className="block text-[11px] text-gray-500 mt-0.5">
-                  Data sensitif; hanya untuk kepentingan tim internal PLHUT.
+                <strong className="text-dark">Sertakan catatan internal petugas</strong>
+                <span className="block text-[11px] text-text mt-0.5">
+                  Data sensitif; hanya untuk kepentingan tim internal Kementerian Haji dan Umrah.
                 </span>
               </span>
             </label>
 
             {exportFormat === 'pdf' && (
-              <label className="flex items-start gap-2 text-xs text-gray-700">
+              <label className="flex items-start gap-2 text-xs text-text">
                 <input
                   type="checkbox"
                   checked={includeMessage}
@@ -506,11 +506,11 @@ export default function ComplaintManagePage() {
                     setIncludeMessage(e.target.checked);
                     if (!e.target.checked && exportFormat === 'pdf') setIncludeNotes(false);
                   }}
-                  className="mt-0.5 accent-amber-600"
+                  className="mt-0.5 accent-primary"
                 />
                 <span>
-                  <strong className="text-black">Sertakan lampiran isi pesan lengkap</strong>
-                  <span className="block text-[11px] text-gray-500 mt-0.5">
+                  <strong className="text-dark">Sertakan lampiran isi pesan lengkap</strong>
+                  <span className="block text-[11px] text-text mt-0.5">
                     Menambah halaman lampiran berisi isi pengaduan.
                   </span>
                 </span>
@@ -523,7 +523,7 @@ export default function ComplaintManagePage() {
             kepentingan pelayanan. Setiap aktivitas ekspor dicatat di log sistem.
           </div>
 
-          <div className="flex items-center justify-end gap-3 pt-3 border-t border-gray-100">
+          <div className="flex items-center justify-end gap-3 pt-3 border-t border-border">
             <button
               type="button"
               onClick={() => setExportOpen(false)}

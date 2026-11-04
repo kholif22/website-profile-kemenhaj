@@ -179,7 +179,7 @@ router.get('/export', exportLimiter, authenticateToken,
       }
 
       const stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15);
-      const filename = `${format === 'xlsx' ? 'pengaduan' : 'laporan-pengaduan'}-plhut-${stamp}.${format}`;
+      const filename = `${format === 'xlsx' ? 'pengaduan' : 'laporan-pengaduan'}-kemenhaj-${stamp}.${format}`;
       const contentType = format === 'xlsx'
         ? 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
         : 'application/pdf';

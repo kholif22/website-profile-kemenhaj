@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { settingsAPI, staffAPI } from '../../services/api';
 import { useSiteSettings } from '../../hooks/useSiteSettings';
+import { useFilePreview } from '../../hooks/useFilePreview';
 import { LoadingSpinner, FormGroup, Modal, ConfirmModal } from '../../components/ui/index';
 import {
   Save, Target, ShieldCheck, Building2, ImagePlus, Trash2, Edit3, Plus,
@@ -16,23 +17,6 @@ const EMPTY_STAFF = {
   sort_order: 0,
   status: 'active',
 };
-
-// Membuat URL pratinjau lokal untuk file yang baru dipilih.
-function useFilePreview(file) {
-  const [preview, setPreview] = useState(null);
-
-  useEffect(() => {
-    if (!file) {
-      setPreview(null);
-      return undefined;
-    }
-    const url = URL.createObjectURL(file);
-    setPreview(url);
-    return () => URL.revokeObjectURL(url);
-  }, [file]);
-
-  return preview;
-}
 
 export default function ProfileManagePage() {
   const { setSettings } = useSiteSettings();
@@ -64,7 +48,7 @@ export default function ProfileManagePage() {
   const staffPhotoPreview = useFilePreview(staffPhotoFile);
 
   useEffect(() => {
-    document.title = 'Kelola Profil Instansi - PLHUT Admin';
+    document.title = 'Kelola Profil Instansi - Kementerian Haji dan Umrah';
     fetchSettings();
     fetchStaff();
   }, []);
@@ -223,8 +207,8 @@ export default function ProfileManagePage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold text-black">Kelola Informasi Profil Instansi</h1>
-          <p className="text-xs text-gray-500">Perbarui sejarah, visi, misi, tugas, foto kantor, pimpinan, serta data pegawai.</p>
+          <h1 className="text-xl font-bold text-dark">Kelola Informasi Profil Instansi</h1>
+          <p className="text-xs text-text">Perbarui sejarah, visi, misi, tugas, foto kantor, pimpinan, serta data pegawai.</p>
         </div>
         <Link to="/profil" target="_blank" rel="noopener noreferrer" className="btn-secondary text-xs py-2.5 px-4 inline-flex items-center justify-center gap-1.5">
           Lihat Halaman Profil <ExternalLink size={14} />
@@ -234,9 +218,9 @@ export default function ProfileManagePage() {
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* Informasi teks profil */}
         <div className="card p-6 md:p-8 space-y-4">
-          <div className="flex items-center gap-2 pb-3 border-b border-gray-100">
-            <Building2 size={18} className="text-yellow-600" />
-            <h2 className="font-bold text-sm text-black">Sejarah & Gambaran Umum</h2>
+          <div className="flex items-center gap-2 pb-3 border-b border-border">
+            <Building2 size={18} className="text-primary-dark" />
+            <h2 className="font-bold text-sm text-dark">Sejarah & Gambaran Umum</h2>
           </div>
 
           <FormGroup
@@ -253,9 +237,9 @@ export default function ProfileManagePage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-4">
-              <div className="flex items-center gap-2 pb-2 border-b border-gray-100">
-                <Target size={16} className="text-yellow-600" />
-                <h3 className="font-semibold text-xs text-black">Visi & Misi</h3>
+              <div className="flex items-center gap-2 pb-2 border-b border-border">
+                <Target size={16} className="text-primary-dark" />
+                <h3 className="font-semibold text-xs text-dark">Visi & Misi</h3>
               </div>
 
               <FormGroup label="Visi">
@@ -278,9 +262,9 @@ export default function ProfileManagePage() {
             </div>
 
             <div className="space-y-4">
-              <div className="flex items-center gap-2 pb-2 border-b border-gray-100">
-                <ShieldCheck size={16} className="text-yellow-600" />
-                <h3 className="font-semibold text-xs text-black">Tugas, Fungsi & Unit Layanan</h3>
+              <div className="flex items-center gap-2 pb-2 border-b border-border">
+                <ShieldCheck size={16} className="text-primary-dark" />
+                <h3 className="font-semibold text-xs text-dark">Tugas, Fungsi & Unit Layanan</h3>
               </div>
 
               <FormGroup label="Tugas dan Fungsi" hint="Satu baris = satu poin. Format: Judul|Deskripsi">
@@ -306,14 +290,14 @@ export default function ProfileManagePage() {
 
         {/* Foto kantor */}
         <div className="card p-6 md:p-8 space-y-4">
-          <div className="flex items-center gap-2 pb-3 border-b border-gray-100">
-            <ImagePlus size={18} className="text-yellow-600" />
-            <h2 className="font-bold text-sm text-black">Foto Kantor / Gedung PLHUT</h2>
+          <div className="flex items-center gap-2 pb-3 border-b border-border">
+            <ImagePlus size={18} className="text-primary-dark" />
+            <h2 className="font-bold text-sm text-dark">Foto Kantor / Gedung Kementerian Haji dan Umrah</h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <div className="w-full h-52 rounded-xl border border-gray-200 bg-stone-100 overflow-hidden flex items-center justify-center">
+              <div className="w-full h-52 rounded-xl border border-border bg-theme-light overflow-hidden flex items-center justify-center">
                 {(officePhotoPreview || formData.profile_office_photo) ? (
                   <img
                     src={officePhotoPreview || formData.profile_office_photo}
@@ -321,7 +305,7 @@ export default function ProfileManagePage() {
                     className="w-full h-full object-contain"
                   />
                 ) : (
-                  <div className="text-center text-gray-400 px-4">
+                  <div className="text-center text-text-light px-4">
                     <ImagePlus size={36} className="mx-auto mb-2 opacity-50" />
                     <p className="text-xs">Belum ada foto kantor</p>
                   </div>
@@ -352,7 +336,7 @@ export default function ProfileManagePage() {
                 <input
                   type="text"
                   className="input-field"
-                  placeholder="Contoh: Gedung PLHUT Kabupaten Magetan"
+                  placeholder="Contoh: Gedung Kementerian Haji dan Umrah Kabupaten Magetan"
                   value={formData.profile_office_photo_caption || ''}
                   onChange={(e) => handleChange('profile_office_photo_caption', e.target.value)}
                 />
@@ -363,14 +347,19 @@ export default function ProfileManagePage() {
 
         {/* Pimpinan */}
         <div className="card p-6 md:p-8 space-y-4">
-          <div className="flex items-center gap-2 pb-3 border-b border-gray-100">
-            <UserRound size={18} className="text-yellow-600" />
-            <h2 className="font-bold text-sm text-black">Foto & Informasi Pimpinan</h2>
+          <div className="flex items-center justify-between pb-3 border-b border-border">
+            <div className="flex items-center gap-2">
+              <UserRound size={18} className="text-primary-dark" />
+              <h2 className="font-bold text-sm text-dark">Foto & Informasi Pimpinan</h2>
+            </div>
+            <span className="text-[11px] text-text bg-theme-light px-2.5 py-1 rounded-full border border-border">
+              Tersinkron dengan Sambutan Beranda
+            </span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div>
-              <div className="w-40 h-40 rounded-2xl border border-gray-200 bg-stone-100 overflow-hidden flex items-center justify-center mx-auto">
+              <div className="w-40 h-40 rounded-2xl border border-border bg-theme-light overflow-hidden flex items-center justify-center mx-auto">
                 {(leaderPhotoPreview || formData.site_welcome_photo) ? (
                   <img
                     src={leaderPhotoPreview || formData.site_welcome_photo}
@@ -378,7 +367,7 @@ export default function ProfileManagePage() {
                     className="w-full h-full object-cover"
                   />
                 ) : (
-                  <UserRound size={56} className="text-gray-300" />
+                  <UserRound size={56} className="text-text-light" />
                 )}
               </div>
               {formData.site_welcome_photo && !leaderPhotoFile && (
@@ -435,9 +424,9 @@ export default function ProfileManagePage() {
 
         {/* Kontak & jam layanan */}
         <div className="card p-6 md:p-8 space-y-4">
-          <div className="flex items-center gap-2 pb-3 border-b border-gray-100">
-            <Phone size={18} className="text-yellow-600" />
-            <h2 className="font-bold text-sm text-black">Kontak & Jam Layanan</h2>
+          <div className="flex items-center gap-2 pb-3 border-b border-border">
+            <Phone size={18} className="text-primary-dark" />
+            <h2 className="font-bold text-sm text-dark">Kontak & Jam Layanan</h2>
           </div>
 
           <FormGroup label="Alamat Kantor">
@@ -492,12 +481,12 @@ export default function ProfileManagePage() {
 
       {/* Pegawai & Karyawan */}
       <div className="card p-6 md:p-8">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-gray-100">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-border">
           <div className="flex items-center gap-2">
-            <Users size={18} className="text-yellow-600" />
+            <Users size={18} className="text-primary-dark" />
             <div>
-              <h2 className="font-bold text-sm text-black">Pegawai & Karyawan</h2>
-              <p className="text-[11px] text-gray-500">Data ini tampil pada halaman Profil Instansi.</p>
+              <h2 className="font-bold text-sm text-dark">Pegawai & Karyawan</h2>
+              <p className="text-[11px] text-text">Data ini tampil pada halaman Profil Instansi.</p>
             </div>
           </div>
           <button type="button" onClick={() => openStaffForm()} className="btn-primary text-xs py-2.5 px-4 inline-flex items-center justify-center gap-1.5">
@@ -508,9 +497,9 @@ export default function ProfileManagePage() {
         {staffLoading ? (
           <LoadingSpinner text="Memuat data pegawai..." size="sm" />
         ) : staff.length === 0 ? (
-          <div className="py-10 text-center text-gray-500">
+          <div className="py-10 text-center text-text">
             <Users size={36} className="mx-auto mb-2 opacity-30" />
-            <p className="text-sm font-medium text-gray-700">Belum ada data pegawai</p>
+            <p className="text-sm font-medium text-text">Belum ada data pegawai</p>
             <p className="text-xs mt-1">Tambahkan pegawai beserta foto agar tampil di profil instansi.</p>
           </div>
         ) : (
@@ -532,17 +521,17 @@ export default function ProfileManagePage() {
                   <tr key={item.id}>
                     <td>
                       {item.photo ? (
-                        <img src={item.photo} alt={item.name} loading="lazy" className="w-12 h-12 object-cover rounded-xl bg-stone-100" />
+                        <img src={item.photo} alt={item.name} loading="lazy" className="w-12 h-12 object-cover rounded-xl bg-theme-light" />
                       ) : (
-                        <div className="w-12 h-12 rounded-xl bg-stone-100 flex items-center justify-center text-gray-400">
+                        <div className="w-12 h-12 rounded-xl bg-theme-light flex items-center justify-center text-text-light">
                           <UserRound size={20} />
                         </div>
                       )}
                     </td>
-                    <td><strong className="block text-black font-semibold text-xs">{item.name}</strong></td>
-                    <td className="text-xs text-gray-600">{item.position}</td>
-                    <td className="text-xs text-gray-500">{item.unit || '-'}</td>
-                    <td className="text-xs text-gray-500">{item.sort_order ?? 0}</td>
+                    <td><strong className="block text-dark font-semibold text-xs">{item.name}</strong></td>
+                    <td className="text-xs text-text">{item.position}</td>
+                    <td className="text-xs text-text">{item.unit || '-'}</td>
+                    <td className="text-xs text-text">{item.sort_order ?? 0}</td>
                     <td>
                       <span className={`badge ${item.status === 'active' ? 'badge-success' : 'badge-gray'} text-[11px]`}>
                         {item.status === 'active' ? 'Aktif' : 'Nonaktif'}
@@ -553,7 +542,7 @@ export default function ProfileManagePage() {
                         <button
                           type="button"
                           onClick={() => openStaffForm(item)}
-                          className="p-1.5 rounded-lg hover:bg-stone-100 text-stone-700 transition-colors"
+                          className="p-1.5 rounded-lg hover:bg-theme-light text-text transition-colors"
                           title="Edit" aria-label={`Edit ${item.name}`}
                         >
                           <Edit3 size={15} />
@@ -585,11 +574,11 @@ export default function ProfileManagePage() {
       >
         <form onSubmit={handleStaffSubmit} className="space-y-4">
           <div className="flex items-center gap-4">
-            <div className="w-20 h-20 rounded-2xl bg-stone-100 border border-gray-200 overflow-hidden flex items-center justify-center flex-shrink-0">
+            <div className="w-20 h-20 rounded-2xl bg-theme-light border border-border overflow-hidden flex items-center justify-center flex-shrink-0">
               {(staffPhotoPreview || editingStaff?.photo) ? (
                 <img src={staffPhotoPreview || editingStaff.photo} alt="Pratinjau foto pegawai" className="w-full h-full object-cover" />
               ) : (
-                <UserRound size={34} className="text-gray-300" />
+                <UserRound size={34} className="text-text-light" />
               )}
             </div>
             <div className="flex-1">
@@ -600,7 +589,7 @@ export default function ProfileManagePage() {
                 className="input-field text-xs"
                 onChange={(e) => setStaffPhotoFile(e.target.files[0] || null)}
               />
-              <p className="text-[11px] text-gray-400 mt-1">JPG, PNG, WEBP, atau GIF. Maksimal 5 MB.</p>
+              <p className="text-[11px] text-text-light mt-1">JPG, PNG, WEBP, atau GIF. Maksimal 5 MB.</p>
             </div>
           </div>
 
@@ -658,7 +647,7 @@ export default function ProfileManagePage() {
             </FormGroup>
           </div>
 
-          <div className="flex items-center justify-end gap-3 pt-4 border-t border-gray-100">
+          <div className="flex items-center justify-end gap-3 pt-4 border-t border-border">
             <button type="button" onClick={closeStaffForm} className="btn-secondary text-xs py-2 px-4">
               Batal
             </button>
@@ -674,7 +663,9 @@ export default function ProfileManagePage() {
         onConfirm={handleDeletePhoto}
         onCancel={() => setPhotoDeleteKey(null)}
         title="Hapus Foto?"
-        message="Foto akan dihapus dari halaman profil instansi. Tindakan ini tidak dapat dibatalkan."
+        message={photoDeleteKey === 'site_welcome_photo'
+          ? 'Foto pimpinan akan dihapus dari halaman Profil Instansi dan Sambutan Beranda. Tindakan ini tidak dapat dibatalkan.'
+          : 'Foto kantor akan dihapus dari halaman Profil Instansi. Tindakan ini tidak dapat dibatalkan.'}
         confirmText={deletingPhoto ? 'Menghapus...' : 'Ya, Hapus'}
       />
 

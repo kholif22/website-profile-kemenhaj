@@ -15,7 +15,7 @@ export default function NewsDetailPage() {
 
   const seoDescription = article
     ? (article.excerpt || stripHtml(article.content || '').slice(0, 155))
-    : 'Artikel berita dan informasi resmi PLHUT Kabupaten Magetan.';
+    : 'Artikel berita dan informasi resmi Kementerian Haji dan Umrah Kabupaten Magetan.';
 
   useSEO({
     title: article ? article.title : (loading ? 'Memuat Berita' : 'Berita Tidak Ditemukan'),
@@ -90,15 +90,15 @@ export default function NewsDetailPage() {
         <div className="mb-6">
           <Link
             to="/berita"
-            className="inline-flex items-center gap-2 text-xs font-semibold text-gray-600 hover:text-black transition-colors"
+            className="inline-flex items-center gap-2 text-xs font-semibold text-text transition-colors hover:text-primary-ink"
           >
             <ArrowLeft size={16} /> Kembali ke Semua Berita
           </Link>
         </div>
 
-        <article className="card p-6 md:p-10">
+        <article className="rounded-2xl border border-border bg-white p-6 shadow-card md:p-10">
           {/* Metadata */}
-          <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-6 border-b border-gray-100 text-xs text-gray-500">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-border pb-6 text-xs text-text">
             <div className="flex flex-wrap items-center gap-4">
               <span className={`badge ${categoryClass[article.category] || 'badge-gold'}`}>
                 {article.category}
@@ -109,13 +109,13 @@ export default function NewsDetailPage() {
               </div>
               <div className="flex items-center gap-1.5">
                 <User size={14} />
-                <span>{article.author_name || 'Petugas PLHUT'}</span>
+                <span>{article.author_name || 'Petugas Kementerian Haji dan Umrah'}</span>
               </div>
             </div>
 
             <button
               onClick={handleShare}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-gray-200 text-gray-700 hover:bg-gray-50 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-text transition-colors hover:border-primary hover:bg-theme-light hover:text-primary-ink"
             >
               <Share2 size={13} /> Bagikan
             </button>
@@ -123,7 +123,7 @@ export default function NewsDetailPage() {
 
           {/* Featured Image */}
           {article.image && (
-            <div className="mb-8 rounded-2xl overflow-hidden shadow-xs bg-stone-100 flex items-center justify-center">
+            <div className="mb-8 flex items-center justify-center overflow-hidden rounded-2xl bg-theme-light">
               <img
                 src={article.image}
                 alt={article.title}
@@ -134,23 +134,23 @@ export default function NewsDetailPage() {
 
           {/* Excerpt if available */}
           {article.excerpt && (
-            <div className="p-4 mb-8 rounded-xl bg-stone-50 border-l-4 border-yellow-600 text-sm font-medium text-gray-800 italic leading-relaxed whitespace-pre-line">
+            <div className="mb-8 rounded-xl border-l-4 border-primary bg-theme-light p-4 text-sm font-medium italic leading-relaxed text-dark whitespace-pre-line">
               {article.excerpt}
             </div>
           )}
 
           {/* Article Body */}
           <div
-            className="prose-plhut text-sm md:text-base leading-relaxed text-gray-800"
+            className="prose-plhut text-sm leading-relaxed text-dark md:text-base"
             dangerouslySetInnerHTML={{ __html: formatNewsContent(article.content) }}
           />
 
           {/* Footer of article */}
-          <div className="mt-12 pt-6 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
+          <div className="mt-12 flex items-center justify-between border-t border-border pt-6 text-xs text-text">
             <div className="flex items-center gap-1.5">
               <Tag size={14} /> Kategori: <strong>{article.category}</strong>
             </div>
-            <span>PLHUT Kabupaten Magetan</span>
+            <span>Kementerian Haji dan Umrah Kabupaten Magetan</span>
           </div>
         </article>
       </div>

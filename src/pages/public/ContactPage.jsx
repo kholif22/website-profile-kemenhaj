@@ -16,7 +16,7 @@ export default function ContactPage() {
   const { settings } = useSiteSettings();
   useSEO({
     title: 'Kontak & Lokasi',
-    description: 'Alamat kantor, telepon, email, jam pelayanan, dan peta lokasi PLHUT Kabupaten Magetan.',
+    description: 'Alamat kantor, telepon, email, jam pelayanan, dan peta lokasi Kementerian Haji dan Umrah Kabupaten Magetan.',
     url: '/kontak',
   });
 
@@ -28,101 +28,101 @@ export default function ContactPage() {
     <div className="pb-24">
       <PageHeader
         title="Kontak & Lokasi Kantor"
-        subtitle="Informasi alamat, nomor pelayanan, jam kerja, dan peta lokasi PLHUT Kabupaten Magetan"
+        subtitle="Informasi alamat, nomor pelayanan, jam kerja, dan peta lokasi Kementerian Haji dan Umrah Kabupaten Magetan"
         breadcrumbs={['Beranda', 'Kontak & Lokasi']}
       />
 
       <div className="container mx-auto px-4 mt-12 max-w-6xl">
         {/* Verification Note */}
         <InfoAlert type="info">
-          <strong>Informasi Verifikasi:</strong> Data kontak dan koordinat lokasi yang tercantum merupakan kanal resmi pelayanan masyarakat Kementerian Agama Kabupaten Magetan.
+          <strong>Informasi Verifikasi:</strong> Data kontak dan koordinat lokasi yang tercantum merupakan kanal resmi pelayanan masyarakat Kementerian Haji dan Umrah Kabupaten Magetan.
         </InfoAlert>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-8">
 
           {/* Kolom Kiri: Detail Kontak (5 kolom) */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="card p-6 md:p-8">
-              <h2 className="text-xl font-bold text-black mb-6">Kantor Pelayanan Terpadu</h2>
+            <div className="rounded-2xl border border-border bg-white p-6 shadow-card md:p-8">
+              <h2 className="mb-6 text-xl font-semibold text-dark">Kantor Pelayanan Terpadu</h2>
 
-              <div className="space-y-6 text-xs md:text-sm text-gray-700">
+              <div className="space-y-6 text-xs text-text md:text-sm">
                 <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-xl flex items-center justify-center text-black flex-shrink-0" style={{ background: 'var(--color-gold)' }}>
+                  <div className="w-10 h-10 rounded-xl flex items-center justify-center text-dark flex-shrink-0" style={{ background: 'var(--color-gold)' }}>
                     <MapPin size={20} />
                   </div>
                   <div>
-                    <strong className="block text-black mb-1">Alamat Kantor:</strong>
+                    <strong className="mb-1 block text-dark">Alamat Kantor:</strong>
                     <p className="leading-relaxed">{settings.site_address}</p>
-                    <p className="text-gray-500 text-xs mt-0.5">Kabupaten Magetan, Jawa Timur</p>
+                    <p className="text-text text-xs mt-0.5">Kabupaten Magetan, Jawa Timur</p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-xl flex items-center justify-center text-black flex-shrink-0" style={{ background: 'var(--color-gold)' }}>
+                  <div className="w-10 h-10 rounded-xl flex items-center justify-center text-dark flex-shrink-0" style={{ background: 'var(--color-gold)' }}>
                     <Phone size={20} />
                   </div>
                   <div>
-                    <strong className="block text-black mb-1">Telepon & WhatsApp Pelayanan:</strong>
+                    <strong className="mb-1 block text-dark">Telepon &amp; WhatsApp Pelayanan:</strong>
                     <p>{settings.site_phone}</p>
-                    <span className="text-xs text-yellow-700 font-medium">Buka pada jam kerja kantor</span>
+                    <span className="text-xs text-primary-ink font-medium">Buka pada jam kerja kantor</span>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-xl flex items-center justify-center text-black flex-shrink-0" style={{ background: 'var(--color-gold)' }}>
+                  <div className="w-10 h-10 rounded-xl flex items-center justify-center text-dark flex-shrink-0" style={{ background: 'var(--color-gold)' }}>
                     <Mail size={20} />
                   </div>
                   <div>
-                    <strong className="block text-black mb-1">Email Resmi:</strong>
+                    <strong className="mb-1 block text-dark">Email Resmi:</strong>
                     <p>{settings.site_email}</p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-xl flex items-center justify-center text-black flex-shrink-0" style={{ background: 'var(--color-gold)' }}>
+                  <div className="w-10 h-10 rounded-xl flex items-center justify-center text-dark flex-shrink-0" style={{ background: 'var(--color-gold)' }}>
                     <Clock size={20} />
                   </div>
                   <div>
-                    <strong className="block text-black mb-1">Jam Operasional:</strong>
+                    <strong className="mb-1 block text-dark">Jam Operasional:</strong>
                     <p>{settings.site_hours}</p>
-                    <p className="text-gray-500 text-xs mt-1">Sabtu, Minggu & Hari Libur Nasional: Tutup</p>
+                    <p className="text-text text-xs mt-1">Sabtu, Minggu & Hari Libur Nasional: Tutup</p>
                   </div>
                 </div>
               </div>
 
               {/* Social Media Links */}
-              <div className="mt-8 pt-6 border-t border-gray-100">
-                <h3 className="font-semibold text-xs text-black uppercase tracking-wider mb-3">Media Sosial Resmi:</h3>
+              <div className="mt-8 border-t border-border pt-6">
+                <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-dark">Media Sosial Resmi:</h3>
                 <div className="flex items-center gap-3">
                   {settings.site_facebook && (
-                    <a href={settings.site_facebook} target="_blank" rel="noopener noreferrer" className="p-2.5 rounded-lg border border-gray-200 hover:bg-gray-50 text-gray-700" aria-label="Facebook">
+                    <a href={settings.site_facebook} target="_blank" rel="noopener noreferrer" className="p-2.5 rounded-lg border border-border hover:bg-theme-light text-text" aria-label="Facebook">
                       <Facebook size={18} />
                     </a>
                   )}
                   {settings.site_instagram && (
-                    <a href={settings.site_instagram} target="_blank" rel="noopener noreferrer" className="p-2.5 rounded-lg border border-gray-200 hover:bg-gray-50 text-gray-700" aria-label="Instagram">
+                    <a href={settings.site_instagram} target="_blank" rel="noopener noreferrer" className="p-2.5 rounded-lg border border-border hover:bg-theme-light text-text" aria-label="Instagram">
                       <Instagram size={18} />
                     </a>
                   )}
                   {settings.site_youtube && (
-                    <a href={settings.site_youtube} target="_blank" rel="noopener noreferrer" className="p-2.5 rounded-lg border border-gray-200 hover:bg-gray-50 text-gray-700" aria-label="YouTube">
+                    <a href={settings.site_youtube} target="_blank" rel="noopener noreferrer" className="p-2.5 rounded-lg border border-border hover:bg-theme-light text-text" aria-label="YouTube">
                       <Youtube size={18} />
                     </a>
                   )}
                   {settings.site_twitter && (
-                    <a href={settings.site_twitter} target="_blank" rel="noopener noreferrer" className="p-2.5 rounded-lg border border-gray-200 hover:bg-gray-50 text-gray-700" aria-label="Twitter">
+                    <a href={settings.site_twitter} target="_blank" rel="noopener noreferrer" className="p-2.5 rounded-lg border border-border hover:bg-theme-light text-text" aria-label="Twitter">
                       <Twitter size={18} />
                     </a>
                   )}
                   {!settings.site_facebook && !settings.site_instagram && !settings.site_youtube && (
-                    <p className="text-xs text-gray-400">Tautan media sosial belum dikonfigurasi.</p>
+                    <p className="text-xs text-text-light">Tautan media sosial belum dikonfigurasi.</p>
                   )}
                 </div>
               </div>
 
               {/* CTA ke Form Pengaduan */}
-              <div className="mt-8 pt-6 border-t border-gray-100">
-                <Link to="/pengaduan" className="btn-primary w-full text-xs py-3 flex items-center justify-center gap-2">
+              <div className="mt-8 border-t border-border pt-6">
+                <Link to="/pengaduan" className="btn-primary flex w-full items-center justify-center gap-2 py-3 text-xs">
                   <MessageSquare size={16} /> Buka Formulir Pertanyaan Online
                 </Link>
               </div>
@@ -131,16 +131,16 @@ export default function ContactPage() {
 
           {/* Kolom Kanan: Peta Lokasi (7 kolom) */}
           <div className="lg:col-span-7">
-            <div className="card p-6 md:p-8 h-full flex flex-col justify-between">
+            <div className="flex h-full flex-col justify-between rounded-2xl border border-border bg-white p-6 shadow-card md:p-8">
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-                  <h3 className="font-bold text-base text-black">Peta Navigasi Lokasi</h3>
+                  <h3 className="text-base font-semibold text-dark">Peta Navigasi Lokasi</h3>
                   <div className="flex items-center gap-3">
                     <a
                       href={MAP_DIRECTIONS_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-yellow-700 hover:underline"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary-ink hover:underline"
                     >
                       <Navigation size={13} /> Rute
                     </a>
@@ -148,18 +148,18 @@ export default function ContactPage() {
                       href={MAP_SEARCH_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-yellow-700 hover:underline"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary-ink hover:underline"
                     >
                       Buka di Google Maps <ExternalLink size={13} />
                     </a>
                   </div>
                 </div>
-                <p className="text-xs text-gray-600 mb-6">
-                  Gedung PLHUT berada di kawasan Kantor Kementerian Agama (Kemenhaj) Kabupaten Magetan untuk mempermudah akses jemaah.
+                <p className="text-xs text-text mb-6">
+                  Gedung Kementerian Haji dan Umrah berada di kawasan Kantor Kementerian Haji dan Umrah Kabupaten Magetan untuk mempermudah akses jemaah.
                 </p>
 
                 {/* Map Embed Container */}
-                <div className="w-full h-80 md:h-96 rounded-2xl overflow-hidden border border-gray-200 bg-stone-100 relative">
+                <div className="w-full h-80 md:h-96 rounded-2xl overflow-hidden border border-border bg-theme-light relative">
                   <iframe
                     title="Peta Lokasi Kemenhaj Magetan"
                     src={MAP_EMBED_URL}
@@ -171,13 +171,13 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <div className="mt-6 p-4 rounded-xl bg-stone-50 border border-stone-200 text-xs text-gray-600 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="mt-6 flex flex-col justify-between gap-3 rounded-xl border border-border bg-theme-light p-4 text-xs text-text sm:flex-row sm:items-center">
                 <span>Panduan Akses: Dekat pusat pemerintahan Kabupaten Magetan dan mudah diakses transportasi umum.</span>
                 <a
                   href={MAP_DIRECTIONS_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 flex-shrink-0 font-semibold text-yellow-700 hover:underline"
+                  className="inline-flex items-center justify-center gap-1.5 flex-shrink-0 font-semibold text-primary-ink hover:underline"
                 >
                   <Navigation size={13} /> Petunjuk Arah
                 </a>

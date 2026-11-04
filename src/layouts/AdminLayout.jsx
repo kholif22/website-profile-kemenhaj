@@ -8,12 +8,13 @@ import toast from 'react-hot-toast';
 import {
   LayoutDashboard, Newspaper, Megaphone, CalendarDays, BookOpen,
   HelpCircle, MessageSquare, Users, Settings, Activity,
-  LogOut, Menu, X, ChevronRight, Bell, User, KeyRound
+  LogOut, Menu, X, ChevronRight, Bell, User, KeyRound, ImageIcon
 } from 'lucide-react';
 
 const menuItems = [
   { icon: LayoutDashboard, label: 'Dashboard', path: '/admin' },
   { icon: BookOpen, label: 'Profil Instansi', path: '/admin/profil', adminOnly: true },
+  { icon: ImageIcon, label: 'Slider Beranda', path: '/admin/slider', adminOnly: true },
   { icon: Newspaper, label: 'Manajemen Berita', path: '/admin/berita' },
   { icon: Megaphone, label: 'Pengumuman', path: '/admin/pengumuman' },
   { icon: CalendarDays, label: 'Agenda Manasik', path: '/admin/agenda' },
@@ -73,7 +74,7 @@ export default function AdminLayout() {
   const SidebarContent = () => (
     <div className="flex flex-col h-full">
       {/* Logo */}
-      <div className="px-3 py-4 border-b" style={{ borderColor: 'rgba(255,255,255,0.08)' }}>
+      <div className="px-3 py-4 border-b" style={{ borderColor: 'var(--color-border)' }}>
         <Link to="/admin" className="flex items-center gap-3">
           <img
             src="/logo-kemenhaj.png"
@@ -82,8 +83,8 @@ export default function AdminLayout() {
           />
           {(sidebarOpen || mobileSidebar) && (
             <div>
-              <div className="text-white font-bold text-sm leading-tight">PLHUT Admin</div>
-              <div className="text-xs leading-tight" style={{ color: 'rgba(255,255,255,0.45)' }}>Kab. Magetan</div>
+              <div className="text-sm font-bold leading-tight" style={{ color: 'var(--color-black)' }}>Kementerian Haji dan Umrah</div>
+              <div className="text-xs leading-tight" style={{ color: 'var(--color-text-secondary)' }}>Kab. Magetan</div>
             </div>
           )}
         </Link>
@@ -107,15 +108,15 @@ export default function AdminLayout() {
       </nav>
 
       {/* User + logout */}
-      <div className="p-4 border-t" style={{ borderColor: 'rgba(255,255,255,0.08)' }}>
+      <div className="p-4 border-t" style={{ borderColor: 'var(--color-border)' }}>
         {(sidebarOpen || mobileSidebar) && (
           <div className="flex items-center gap-3 mb-3 px-1">
-            <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 font-semibold text-sm" style={{ background: 'rgba(212,175,55,0.2)', color: 'var(--color-gold)' }}>
+            <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 font-semibold text-sm" style={{ background: 'rgba(255,207,0,0.28)', color: 'var(--color-gold-ink)' }}>
               {user?.name?.charAt(0) || 'A'}
             </div>
             <div className="overflow-hidden">
-              <div className="text-white text-sm font-medium truncate">{user?.name}</div>
-              <div className="text-xs capitalize truncate" style={{ color: 'rgba(255,255,255,0.5)' }}>{user?.role}</div>
+              <div className="text-sm font-medium truncate" style={{ color: 'var(--color-black)' }}>{user?.name}</div>
+              <div className="text-xs capitalize truncate" style={{ color: 'var(--color-text-secondary)' }}>{user?.role}</div>
             </div>
           </div>
         )}
@@ -130,7 +131,7 @@ export default function AdminLayout() {
         <button
           onClick={handleLogout}
           className="sidebar-link w-full"
-          style={{ color: 'rgba(255,100,100,0.8)' }}
+          style={{ color: '#dc2626' }}
           title={!sidebarOpen && !mobileSidebar ? 'Logout' : undefined}
         >
           <LogOut size={18} className="flex-shrink-0" />
@@ -156,8 +157,8 @@ export default function AdminLayout() {
         className="hidden md:flex flex-col flex-shrink-0 transition-all duration-300"
         style={{
           width: sidebarOpen ? '240px' : '68px',
-          background: 'var(--color-black)',
-          borderRight: '1px solid rgba(255,255,255,0.06)',
+          background: 'var(--color-white)',
+          borderRight: '1px solid var(--color-border)',
         }}
       >
         <SidebarContent />
@@ -167,7 +168,7 @@ export default function AdminLayout() {
       {mobileSidebar && (
         <div className="fixed inset-0 z-40 md:hidden">
           <div className="absolute inset-0 bg-black/60" onClick={() => setMobileSidebar(false)} />
-          <aside className="relative z-50 flex flex-col h-full w-64" style={{ background: 'var(--color-black)' }}>
+          <aside className="relative z-50 flex flex-col h-full w-64" style={{ background: 'var(--color-white)' }}>
             <SidebarContent />
           </aside>
         </div>

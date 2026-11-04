@@ -29,7 +29,7 @@ export default function UserManagePage() {
   const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
-    document.title = 'Manajemen Pengguna - PLHUT Admin';
+    document.title = 'Manajemen Pengguna - Kementerian Haji dan Umrah';
     fetchUsers();
   }, []);
 
@@ -119,8 +119,8 @@ export default function UserManagePage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold text-black">Manajemen Akun Petugas & Administrator</h1>
-          <p className="text-xs text-gray-500">Atur hak akses dan peran petugas pengelola sistem</p>
+          <h1 className="text-xl font-bold text-dark">Manajemen Akun Petugas & Administrator</h1>
+          <p className="text-xs text-text">Atur hak akses dan peran petugas pengelola sistem</p>
         </div>
         <button
           onClick={openCreateForm}
@@ -156,16 +156,16 @@ export default function UserManagePage() {
                 {users.map((item) => (
                   <tr key={item.id}>
                     <td>
-                      <strong className="block text-black font-semibold text-xs">{item.name}</strong>
+                      <strong className="block text-dark font-semibold text-xs">{item.name}</strong>
                       {currentUser?.id === item.id && (
-                        <span className="text-[10px] text-yellow-700 font-medium">(Akun Anda Sendiri)</span>
+                        <span className="text-[10px] text-primary-ink font-medium">(Akun Anda Sendiri)</span>
                       )}
                     </td>
-                    <td className="text-xs font-mono text-gray-700">
+                    <td className="text-xs font-mono text-text">
                       {item.username && (
-                        <span className="block text-black font-semibold">{item.username}</span>
+                        <span className="block text-dark font-semibold">{item.username}</span>
                       )}
-                      <span className="text-gray-500">{item.email}</span>
+                      <span className="text-text">{item.email}</span>
                     </td>
                     <td>
                       <span className={`badge ${item.role === 'admin' ? 'badge-gold' : 'badge-info'} text-[11px] capitalize`}>
@@ -177,14 +177,14 @@ export default function UserManagePage() {
                         {item.is_active ? 'Aktif' : 'Nonaktif'}
                       </span>
                     </td>
-                    <td className="text-xs text-gray-500 whitespace-nowrap">
+                    <td className="text-xs text-text whitespace-nowrap">
                       {formatDate(item.created_at)}
                     </td>
                     <td className="text-right whitespace-nowrap">
                       <div className="flex items-center justify-end gap-1.5">
                         <button
                           onClick={() => openEditForm(item)}
-                          className="p-1.5 rounded-lg hover:bg-stone-100 text-stone-700 transition-colors"
+                          className="p-1.5 rounded-lg hover:bg-theme-light text-text transition-colors"
                           title="Edit" aria-label="Edit pengguna"
                         >
                           <Edit3 size={15} />
@@ -237,7 +237,7 @@ export default function UserManagePage() {
               value={formData.username}
               onChange={(e) => setFormData({ ...formData, username: e.target.value })}
             />
-            <p className="text-[11px] text-gray-400 mt-1">3-30 karakter: huruf, angka, titik, garis bawah, atau strip.</p>
+            <p className="text-[11px] text-text-light mt-1">3-30 karakter: huruf, angka, titik, garis bawah, atau strip.</p>
           </div>
 
           <div>
@@ -246,13 +246,13 @@ export default function UserManagePage() {
               type="email"
               required
               disabled={!!editingItem}
-              className="input-field disabled:bg-gray-100 disabled:text-gray-500"
+              className="input-field disabled:bg-theme-light disabled:text-text"
               placeholder="petugas@plhut-magetan.go.id"
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
             />
             {editingItem && (
-              <p className="text-[11px] text-gray-400 mt-1">Email login tidak dapat diubah setelah terdaftar.</p>
+              <p className="text-[11px] text-text-light mt-1">Email login tidak dapat diubah setelah terdaftar.</p>
             )}
           </div>
 
@@ -295,7 +295,7 @@ export default function UserManagePage() {
             </div>
           </div>
 
-          <div className="flex items-center justify-end gap-3 pt-4 border-t border-gray-100">
+          <div className="flex items-center justify-end gap-3 pt-4 border-t border-border">
             <button
               type="button"
               onClick={() => setFormOpen(false)}

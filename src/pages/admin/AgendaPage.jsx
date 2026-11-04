@@ -30,7 +30,7 @@ export default function AgendaPage() {
   const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
-    document.title = 'Agenda Manasik - PLHUT Admin';
+    document.title = 'Agenda Manasik - Kementerian Haji dan Umrah';
     fetchAgendas();
   }, [statusFilter]);
 
@@ -56,7 +56,7 @@ export default function AgendaPage() {
       event_date: '',
       start_time: '08:00',
       end_time: '12:00',
-      location: 'Aula Gedung PLHUT Magetan',
+      location: 'Aula Gedung Kementerian Haji dan Umrah',
       status: 'upcoming',
     });
     setImageFile(null);
@@ -134,8 +134,8 @@ export default function AgendaPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold text-black">Manajemen Agenda Manasik & Acara</h1>
-          <p className="text-xs text-gray-500">Kelola jadwal bimbingan dan kegiatan jemaah</p>
+          <h1 className="text-xl font-bold text-dark">Manajemen Agenda Manasik & Acara</h1>
+          <p className="text-xs text-text">Kelola jadwal bimbingan dan kegiatan jemaah</p>
         </div>
         <button
           onClick={openCreateForm}
@@ -148,7 +148,7 @@ export default function AgendaPage() {
       {/* Filter Bar */}
       <div className="card p-4 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <span className="text-xs text-gray-500">Status Agenda:</span>
+          <span className="text-xs text-text">Status Agenda:</span>
           <select
             className="input-field py-1.5 text-xs w-44"
             value={statusFilter}
@@ -193,16 +193,16 @@ export default function AgendaPage() {
                 {agendas.map((item) => (
                   <tr key={item.id}>
                     <td>
-                      <strong className="block text-black font-semibold text-xs mb-0.5">{item.title}</strong>
-                      <span className="text-[11px] text-gray-500 line-clamp-1">{item.description}</span>
+                      <strong className="block text-dark font-semibold text-xs mb-0.5">{item.title}</strong>
+                      <span className="text-[11px] text-text line-clamp-1">{item.description}</span>
                     </td>
-                    <td className="text-xs text-gray-700 whitespace-nowrap">
+                    <td className="text-xs text-text whitespace-nowrap">
                       {formatDate(item.event_date)}
                     </td>
-                    <td className="text-xs text-gray-600 whitespace-nowrap">
+                    <td className="text-xs text-text whitespace-nowrap">
                       {item.start_time || '-'}{item.end_time ? ` - ${item.end_time}` : ''} WIB
                     </td>
-                    <td className="text-xs text-gray-600">
+                    <td className="text-xs text-text">
                       {item.location || '-'}
                     </td>
                     <td>
@@ -214,7 +214,7 @@ export default function AgendaPage() {
                       <div className="flex items-center justify-end gap-1.5">
                         <button
                           onClick={() => openEditForm(item)}
-                          className="p-1.5 rounded-lg hover:bg-stone-100 text-stone-700 transition-colors"
+                          className="p-1.5 rounded-lg hover:bg-theme-light text-text transition-colors"
                           title="Edit" aria-label="Edit agenda"
                         >
                           <Edit3 size={15} />
@@ -295,7 +295,7 @@ export default function AgendaPage() {
               <input
                 type="text"
                 className="input-field text-xs"
-                placeholder="Contoh: Aula Kemenag Magetan / KUA Kec. Maospati"
+                placeholder="Contoh: Aula Kementerian Haji dan Umrah Magetan / KUA Kec. Maospati"
                 value={formData.location}
                 onChange={(e) => setFormData({ ...formData, location: e.target.value })}
               />
@@ -336,7 +336,7 @@ export default function AgendaPage() {
             />
           </div>
 
-          <div className="flex items-center justify-end gap-3 pt-4 border-t border-gray-100">
+          <div className="flex items-center justify-end gap-3 pt-4 border-t border-border">
             <button
               type="button"
               onClick={() => setFormOpen(false)}

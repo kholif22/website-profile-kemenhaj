@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { settingsAPI } from '../../services/api';
 import { useSiteSettings } from '../../hooks/useSiteSettings';
-import { LoadingSpinner, FormGroup } from '../../components/ui/index';
-import { Settings, Save, Building, Phone, Globe, MessageSquare, Share2 } from 'lucide-react';
+import { LoadingSpinner, FormGroup, Modal } from '../../components/ui/index';
+import { Settings, Save, Building, Phone, Globe, MessageSquare, Share2, UserRound, Trash2, Upload, RefreshCw } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 export default function SiteSettingsPage() {
@@ -10,11 +10,25 @@ export default function SiteSettingsPage() {
   const [formData, setFormData] = useState({});
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [leaderPhotoFile, setLeaderPhotoFile] = useState(null);
+  const [leaderPhotoPreview, setLeaderPhotoPreview] = useState(null);
+  const [deletingPhoto, setDeletingPhoto] = useState(false);
+  const [confirmDeletePhoto, setConfirmDeletePhoto] = useState(false);
 
   useEffect(() => {
-    document.title = 'Pengaturan Website - PLHUT Admin';
+    document.title = 'Pengaturan Website - Kementerian Haji dan Umrah';
     fetchSettings();
   }, []);
+
+  useEffect(() => {
+    if (!leaderPhotoFile) {
+      setLeaderPhotoPreview(null);
+      return;
+    }
+    const url = URL.createObjectURL(leaderPhotoFile);
+    setLeaderPhotoPreview(url);
+    return () => URL.revokeObjectURL(url);
+  }, [leaderPhotoFile]);
 
   const fetchSettings = () => {
     setLoading(true);
@@ -37,13 +51,36 @@ export default function SiteSettingsPage() {
     e.preventDefault();
     setSaving(true);
     try {
-      await settingsAPI.update(formData);
-      updateGlobalSettings((prev) => ({ ...prev, ...formData }));
+      const nextData = { ...formData };
+      if (leaderPhotoFile) {
+        const res = await settingsAPI.uploadPhoto('site_welcome_photo', leaderPhotoFile);
+        nextData.site_welcome_photo = res.data.url;
+        setLeaderPhotoFile(null);
+      }
+      await settingsAPI.update(nextData);
+      setFormData(nextData);
+      updateGlobalSettings((prev) => ({ ...prev, ...nextData }));
       toast.success('Pengaturan website berhasil disimpan dan diperbarui.');
     } catch (err) {
-      toast.error('Gagal menyimpan pengaturan.');
+      toast.error(err.response?.data?.error || 'Gagal menyimpan pengaturan.');
     } finally {
       setSaving(false);
+    }
+  };
+
+  const handleDeleteLeaderPhoto = async () => {
+    setDeletingPhoto(true);
+    try {
+      await settingsAPI.deletePhoto('site_welcome_photo');
+      setFormData((prev) => ({ ...prev, site_welcome_photo: '' }));
+      updateGlobalSettings((prev) => ({ ...prev, site_welcome_photo: '' }));
+      setLeaderPhotoFile(null);
+      setConfirmDeletePhoto(false);
+      toast.success('Foto kepala kantor berhasil dihapus.');
+    } catch (err) {
+      toast.error(err.response?.data?.error || 'Gagal menghapus foto.');
+    } finally {
+      setDeletingPhoto(false);
     }
   };
 
@@ -55,17 +92,17 @@ export default function SiteSettingsPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold text-black">Pengaturan Umum Website</h1>
-          <p className="text-xs text-gray-500">Konfigurasi identitas kantor, kontak resmi, dan teks beranda</p>
+          <h1 className="text-xl font-bold text-dark">Pengaturan Umum Website</h1>
+          <p className="text-xs text-text">Konfigurasi identitas kantor, kontak resmi, dan teks beranda</p>
         </div>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* Identitas Instansi */}
         <div className="card p-6 md:p-8 space-y-4">
-          <div className="flex items-center gap-2 pb-3 border-b border-gray-100">
-            <Building size={18} className="text-yellow-600" />
-            <h2 className="font-bold text-sm text-black">Identitas & Nomenklatur Instansi</h2>
+          <div className="flex items-center gap-2 pb-3 border-b border-border">
+            <Building size={18} className="text-primary-dark" />
+            <h2 className="font-bold text-sm text-dark">Identitas & Nomenklatur Instansi</h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -100,9 +137,9 @@ export default function SiteSettingsPage() {
 
         {/* Hero Banner Beranda */}
         <div className="card p-6 md:p-8 space-y-4">
-          <div className="flex items-center gap-2 pb-3 border-b border-gray-100">
-            <Globe size={18} className="text-yellow-600" />
-            <h2 className="font-bold text-sm text-black">Teks Hero Banner (Halaman Beranda)</h2>
+          <div className="flex items-center gap-2 pb-3 border-b border-border">
+            <Globe size={18} className="text-primary-dark" />
+            <h2 className="font-bold text-sm text-dark">Teks Hero Banner (Halaman Beranda)</h2>
           </div>
 
           <FormGroup label="Judul Utama Hero">
@@ -125,10 +162,81 @@ export default function SiteSettingsPage() {
         </div>
 
         {/* Sambutan Pimpinan */}
-        <div className="card p-6 md:p-8 space-y-4">
-          <div className="flex items-center gap-2 pb-3 border-b border-gray-100">
-            <MessageSquare size={18} className="text-yellow-600" />
-            <h2 className="font-bold text-sm text-black">Sambutan Pimpinan</h2>
+        <div className="card p-6 md:p-8 space-y-5">
+          <div className="flex items-center justify-between pb-3 border-b border-border">
+            <div className="flex items-center gap-2">
+              <MessageSquare size={18} className="text-primary-dark" />
+              <h2 className="font-bold text-sm text-dark">Sambutan Kepala Kantor</h2>
+            </div>
+            <span className="text-[11px] text-text bg-theme-light px-2.5 py-1 rounded-full border border-border">
+              Tersinkron dengan Profil Instansi & Beranda
+            </span>
+          </div>
+
+          {/* Area Foto Pimpinan */}
+          <div className="p-4 rounded-2xl bg-theme-light border border-border/80">
+            <label className="block text-xs font-bold text-dark mb-2">
+              Foto Resmi Kepala Kantor
+            </label>
+            <div className="flex flex-col sm:flex-row items-center gap-5">
+              <div className="w-28 h-36 rounded-xl border-2 border-border overflow-hidden bg-white shadow-sm flex items-center justify-center flex-shrink-0 relative group">
+                {(leaderPhotoPreview || formData.site_welcome_photo) ? (
+                  <img
+                    src={leaderPhotoPreview || formData.site_welcome_photo}
+                    alt="Foto Kepala Kantor"
+                    className="w-full h-full object-cover object-top"
+                  />
+                ) : (
+                  <div className="text-center p-2">
+                    <UserRound size={36} className="text-text-light mx-auto mb-1" />
+                    <span className="text-[10px] text-text-light block">Belum ada foto</span>
+                  </div>
+                )}
+              </div>
+
+              <div className="flex-1 space-y-2 text-center sm:text-left">
+                <p className="text-xs text-text leading-relaxed">
+                  Unggah foto resmi Kepala Kantor dalam format JPG, PNG, WEBP, atau GIF (maks. 5 MB).
+                  Foto ini akan ditampilkan secara otomatis pada <strong>Sambutan Beranda</strong> dan <strong>Profil Instansi</strong>.
+                </p>
+                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-1">
+                  <label className="btn-secondary text-xs py-2 px-3.5 cursor-pointer inline-flex items-center gap-1.5">
+                    <Upload size={14} /> {formData.site_welcome_photo ? 'Ganti Foto' : 'Pilih Foto'}
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      onChange={(e) => setLeaderPhotoFile(e.target.files[0] || null)}
+                    />
+                  </label>
+
+                  {leaderPhotoFile && (
+                    <button
+                      type="button"
+                      onClick={() => setLeaderPhotoFile(null)}
+                      className="text-xs text-text hover:text-dark py-1 px-2"
+                    >
+                      Batal pilihan
+                    </button>
+                  )}
+
+                  {formData.site_welcome_photo && !leaderPhotoFile && (
+                    <button
+                      type="button"
+                      onClick={() => setConfirmDeletePhoto(true)}
+                      className="inline-flex items-center gap-1 text-xs text-red-600 hover:text-red-700 py-1.5 px-2.5 rounded-lg border border-red-200 hover:bg-red-50 transition-colors"
+                    >
+                      <Trash2 size={13} /> Hapus Foto
+                    </button>
+                  )}
+                </div>
+                {leaderPhotoFile && (
+                  <p className="text-[11px] text-amber-600 font-medium">
+                    Foto baru dipilih: {leaderPhotoFile.name} (klik 'Simpan Semua Pengaturan' untuk menerapkan)
+                  </p>
+                )}
+              </div>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -163,9 +271,9 @@ export default function SiteSettingsPage() {
 
         {/* Kontak & Jam Operasional */}
         <div className="card p-6 md:p-8 space-y-4">
-          <div className="flex items-center gap-2 pb-3 border-b border-gray-100">
-            <Phone size={18} className="text-yellow-600" />
-            <h2 className="font-bold text-sm text-black">Kontak & Jam Kerja Pelayanan</h2>
+          <div className="flex items-center gap-2 pb-3 border-b border-border">
+            <Phone size={18} className="text-primary-dark" />
+            <h2 className="font-bold text-sm text-dark">Kontak & Jam Kerja Pelayanan</h2>
           </div>
 
           <FormGroup label="Alamat Kantor Resmi">
@@ -209,9 +317,9 @@ export default function SiteSettingsPage() {
 
         {/* Media Sosial & Footer */}
         <div className="card p-6 md:p-8 space-y-4">
-          <div className="flex items-center gap-2 pb-3 border-b border-gray-100">
-            <Share2 size={18} className="text-yellow-600" />
-            <h2 className="font-bold text-sm text-black">Tautan Media Sosial & Teks Footer</h2>
+          <div className="flex items-center gap-2 pb-3 border-b border-border">
+            <Share2 size={18} className="text-primary-dark" />
+            <h2 className="font-bold text-sm text-dark">Tautan Media Sosial & Teks Footer</h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -277,6 +385,37 @@ export default function SiteSettingsPage() {
           </button>
         </div>
       </form>
+
+      {/* Modal Konfirmasi Hapus Foto Kepala Kantor */}
+      <Modal
+        isOpen={confirmDeletePhoto}
+        onClose={() => setConfirmDeletePhoto(false)}
+        title="Hapus Foto Kepala Kantor?"
+        size="sm"
+      >
+        <div className="space-y-4">
+          <p className="text-xs text-text leading-relaxed">
+            Apakah Anda yakin ingin menghapus foto Kepala Kantor? Foto akan dihapus dari <strong>Sambutan Beranda</strong> dan <strong>Profil Instansi</strong>.
+          </p>
+          <div className="flex items-center justify-end gap-2 pt-2 border-t border-border">
+            <button
+              type="button"
+              onClick={() => setConfirmDeletePhoto(false)}
+              className="btn-secondary text-xs py-2 px-3"
+            >
+              Batal
+            </button>
+            <button
+              type="button"
+              disabled={deletingPhoto}
+              onClick={handleDeleteLeaderPhoto}
+              className="btn-danger text-xs py-2 px-4"
+            >
+              {deletingPhoto ? 'Menghapus...' : 'Ya, Hapus Foto'}
+            </button>
+          </div>
+        </div>
+      </Modal>
     </div>
   );
 }

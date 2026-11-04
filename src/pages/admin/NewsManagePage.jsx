@@ -53,7 +53,7 @@ export default function NewsManagePage() {
   const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
-    document.title = 'Manajemen Berita - PLHUT Admin';
+    document.title = 'Manajemen Berita - Kementerian Haji dan Umrah';
     fetchNews();
   }, [page, category, status]);
 
@@ -166,8 +166,8 @@ export default function NewsManagePage() {
       {/* Header & Add Button */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold text-black">Manajemen Berita & Artikel</h1>
-          <p className="text-xs text-gray-500">Kelola publikasi informasi resmi instansi</p>
+          <h1 className="text-xl font-bold text-dark">Manajemen Berita & Artikel</h1>
+          <p className="text-xs text-text">Kelola publikasi informasi resmi instansi</p>
         </div>
         <button
           onClick={openCreateForm}
@@ -188,7 +188,7 @@ export default function NewsManagePage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
-            <Search size={15} className="absolute left-3 top-2.5 text-gray-400" />
+            <Search size={15} className="absolute left-3 top-2.5 text-text-light" />
           </div>
 
           <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
@@ -253,16 +253,16 @@ export default function NewsManagePage() {
                   <tr key={item.id}>
                     <td>
                       {item.image ? (
-                        <img src={item.image} alt={item.title} loading="lazy" decoding="async" className="w-12 h-10 object-contain bg-stone-100 rounded-lg" />
+                        <img src={item.image} alt={item.title} loading="lazy" decoding="async" className="w-12 h-10 object-contain bg-theme-light rounded-lg" />
                       ) : (
-                        <div className="w-12 h-10 rounded-lg bg-stone-100 flex items-center justify-center text-gray-400">
+                        <div className="w-12 h-10 rounded-lg bg-theme-light flex items-center justify-center text-text-light">
                           <ImageIcon size={18} />
                         </div>
                       )}
                     </td>
                     <td>
-                      <strong className="block text-black font-semibold text-xs leading-snug line-clamp-1">{item.title}</strong>
-                      <span className="text-[11px] text-gray-500 line-clamp-1">{truncate(stripHtml(item.content), 80)}</span>
+                      <strong className="block text-dark font-semibold text-xs leading-snug line-clamp-1">{item.title}</strong>
+                      <span className="text-[11px] text-text line-clamp-1">{truncate(stripHtml(item.content), 80)}</span>
                     </td>
                     <td>
                       <span className={`badge ${categoryClass[item.category] || 'badge-gold'} text-[11px]`}>
@@ -274,14 +274,14 @@ export default function NewsManagePage() {
                         {item.status === 'published' ? 'Diterbitkan' : 'Draft'}
                       </span>
                     </td>
-                    <td className="text-xs text-gray-500 whitespace-nowrap">
+                    <td className="text-xs text-text whitespace-nowrap">
                       {formatDate(item.published_at || item.created_at)}
                     </td>
                     <td className="text-right whitespace-nowrap">
                       <div className="flex items-center justify-end gap-1.5">
                         <button
                           onClick={() => openEditForm(item)}
-                          className="p-1.5 rounded-lg hover:bg-stone-100 text-stone-700 transition-colors"
+                          className="p-1.5 rounded-lg hover:bg-theme-light text-text transition-colors"
                           title="Edit" aria-label="Edit berita"
                         >
                           <Edit3 size={15} />
@@ -361,7 +361,7 @@ export default function NewsManagePage() {
               onChange={(e) => setImageFile(e.target.files[0] || null)}
             />
             {(imagePreview || editingItem?.image) && (
-              <div className="mt-2 rounded-xl border border-gray-200 bg-stone-100 overflow-hidden flex items-center justify-center">
+              <div className="mt-2 rounded-xl border border-border bg-theme-light overflow-hidden flex items-center justify-center">
                 <img
                   src={imagePreview || editingItem.image}
                   alt="Pratinjau thumbnail"
@@ -370,7 +370,7 @@ export default function NewsManagePage() {
               </div>
             )}
             {editingItem?.image && !imageFile && (
-              <p className="text-[11px] text-gray-400 mt-1">
+              <p className="text-[11px] text-text-light mt-1">
                 Gambar tersimpan: <span className="font-mono">{editingItem.image}</span>
               </p>
             )}
@@ -397,12 +397,12 @@ export default function NewsManagePage() {
               value={formData.content}
               onChange={(e) => setFormData({ ...formData, content: e.target.value })}
             />
-            <p className="text-[11px] text-gray-400 mt-1">
+            <p className="text-[11px] text-text-light mt-1">
               Tekan Enter untuk baris baru, dan Enter dua kali untuk memisahkan paragraf.
             </p>
           </div>
 
-          <div className="flex items-center justify-end gap-3 pt-4 border-t border-gray-100">
+          <div className="flex items-center justify-end gap-3 pt-4 border-t border-border">
             <button
               type="button"
               onClick={() => setFormOpen(false)}

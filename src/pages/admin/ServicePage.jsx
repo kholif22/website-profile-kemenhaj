@@ -28,7 +28,7 @@ export default function ServicePage() {
   const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
-    document.title = 'Manajemen Layanan - PLHUT Admin';
+    document.title = 'Manajemen Layanan - Kementerian Haji dan Umrah';
     fetchServices();
   }, [categoryFilter]);
 
@@ -118,8 +118,8 @@ export default function ServicePage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold text-black">Manajemen Informasi Layanan</h1>
-          <p className="text-xs text-gray-500">Kelola persyaratan, prosedur, dan regulasi layanan publik</p>
+          <h1 className="text-xl font-bold text-dark">Manajemen Informasi Layanan</h1>
+          <p className="text-xs text-text">Kelola persyaratan, prosedur, dan regulasi layanan publik</p>
         </div>
         <button
           onClick={openCreateForm}
@@ -132,7 +132,7 @@ export default function ServicePage() {
       {/* Filter Bar */}
       <div className="card p-4 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <span className="text-xs text-gray-500">Kategori Layanan:</span>
+          <span className="text-xs text-text">Kategori Layanan:</span>
           <select
             className="input-field py-1.5 text-xs w-48"
             value={categoryFilter}
@@ -177,15 +177,15 @@ export default function ServicePage() {
                 {services.map((item) => (
                   <tr key={item.id}>
                     <td>
-                      <strong className="block text-black font-semibold text-xs mb-0.5">{item.title}</strong>
-                      <span className="text-[11px] text-gray-500 line-clamp-1">{item.description}</span>
+                      <strong className="block text-dark font-semibold text-xs mb-0.5">{item.title}</strong>
+                      <span className="text-[11px] text-text line-clamp-1">{item.description}</span>
                     </td>
                     <td>
                       <span className="badge badge-gold uppercase text-[10px]">
                         {item.category}
                       </span>
                     </td>
-                    <td className="text-xs text-gray-600 max-w-xs truncate">
+                    <td className="text-xs text-text max-w-xs truncate">
                       {item.requirements || '-'}
                     </td>
                     <td>
@@ -197,7 +197,7 @@ export default function ServicePage() {
                       <div className="flex items-center justify-end gap-1.5">
                         <button
                           onClick={() => openEditForm(item)}
-                          className="p-1.5 rounded-lg hover:bg-stone-100 text-stone-700 transition-colors"
+                          className="p-1.5 rounded-lg hover:bg-theme-light text-text transition-colors"
                           title="Edit" aria-label="Edit layanan"
                         >
                           <Edit3 size={15} />
@@ -311,7 +311,7 @@ export default function ServicePage() {
             />
           </div>
 
-          <div className="flex items-center justify-end gap-3 pt-4 border-t border-gray-100">
+          <div className="flex items-center justify-end gap-3 pt-4 border-t border-border">
             <button
               type="button"
               onClick={() => setFormOpen(false)}

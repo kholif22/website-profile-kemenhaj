@@ -2,7 +2,7 @@ import { readFile, stat } from 'fs/promises';
 import { getDatabase } from '../models/database.js';
 import { absoluteUrl } from './siteUrl.js';
 
-const SITE_NAME = 'PLHUT Kabupaten Magetan';
+const SITE_NAME = 'Kementerian Haji dan Umrah Kabupaten Magetan';
 const DEFAULT_DESCRIPTION = 'Informasi resmi pelayanan haji dan umrah Kabupaten Magetan: pendaftaran, manasik, pengumuman, berita, dan pengaduan masyarakat.';
 
 const STATIC_META = {
@@ -12,7 +12,7 @@ const STATIC_META = {
   },
   '/profil': {
     title: 'Profil Instansi',
-    description: 'Sejarah, visi, misi, tugas, dan struktur layanan Pusat Layanan Haji dan Umrah Terpadu Kabupaten Magetan.',
+    description: 'Sejarah, visi, misi, tugas, dan struktur layanan Kementerian Haji dan Umrah Kabupaten Magetan.',
   },
   '/layanan-haji': {
     title: 'Layanan Haji',
@@ -28,15 +28,15 @@ const STATIC_META = {
   },
   '/berita': {
     title: 'Berita & Pengumuman',
-    description: 'Berita kegiatan, informasi pelayanan, dan pengumuman resmi PLHUT Kabupaten Magetan.',
+    description: 'Berita kegiatan, informasi pelayanan, dan pengumuman resmi Kementerian Haji dan Umrah Kabupaten Magetan.',
   },
   '/pengaduan': {
     title: 'Pusat Informasi & Pengaduan',
-    description: 'Sampaikan pengaduan, pertanyaan, atau laporan pelayanan haji dan umrah kepada PLHUT Kabupaten Magetan.',
+    description: 'Sampaikan pengaduan, pertanyaan, atau laporan pelayanan haji dan umrah kepada Kementerian Haji dan Umrah Kabupaten Magetan.',
   },
   '/kontak': {
     title: 'Kontak & Lokasi',
-    description: 'Alamat kantor, telepon, email, jam pelayanan, dan peta lokasi PLHUT Kabupaten Magetan.',
+    description: 'Alamat kantor, telepon, email, jam pelayanan, dan peta lokasi Kementerian Haji dan Umrah Kabupaten Magetan.',
   },
 };
 
@@ -71,7 +71,7 @@ const escapeHtml = (value) => String(value ?? '')
 
 const fullTitle = (title) => {
   const text = String(title || SITE_NAME);
-  return text.includes('PLHUT') ? text : `${text} - ${SITE_NAME}`;
+  return text.includes('Kementerian Haji dan Umrah') ? text : `${text} - ${SITE_NAME}`;
 };
 
 /**

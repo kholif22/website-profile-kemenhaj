@@ -1,5 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ChevronDown, ChevronUp } from 'lucide-react';
+import {
+  ChevronDown,
+  ChevronUp,
+  ChevronLeft,
+  ChevronRight,
+  Info,
+  AlertTriangle,
+  CheckCircle,
+  XCircle,
+} from 'lucide-react';
+import BreadcrumbBanner from './BreadcrumbBanner';
 
 export function Accordion({ items }) {
   const [open, setOpen] = useState(null);
@@ -13,7 +23,9 @@ export function Accordion({ items }) {
             aria-expanded={open === i}
           >
             <span className="pr-4 text-left">{item.question}</span>
-            {open === i ? <ChevronUp size={18} className="flex-shrink-0" /> : <ChevronDown size={18} className="flex-shrink-0" />}
+            {open === i
+              ? <ChevronUp size={18} className="flex-shrink-0 transition-transform duration-300" />
+              : <ChevronDown size={18} className="flex-shrink-0 transition-transform duration-300" />}
           </button>
           {open === i && (
             <div className="accordion-content">
@@ -38,8 +50,18 @@ export function LoadingSpinner({ size = 'md', text = 'Memuat...' }) {
   const sizes = { sm: 'w-5 h-5', md: 'w-8 h-8', lg: 'w-12 h-12' };
   return (
     <div className="flex flex-col items-center justify-center gap-3 py-10">
-      <div className={`${sizes[size]} border-[3px] border-t-transparent rounded-full animate-spin`} style={{ borderColor: 'rgba(212,175,55,0.3)', borderTopColor: '#D4AF37', borderWidth: '3px' }} />
-      {text && <p className="text-sm" style={{ color: 'var(--color-text-secondary)' }}>{text}</p>}
+      <div
+        className={`${sizes[size]} rounded-full animate-spin`}
+        style={{
+          border: '3px solid rgba(255,207,0,0.18)',
+          borderTopColor: 'var(--color-gold-dark)',
+        }}
+      />
+      {text && (
+        <p className="text-xs tracking-wide" style={{ color: 'var(--color-text-secondary)' }}>
+          {text}
+        </p>
+      )}
     </div>
   );
 }
@@ -87,7 +109,10 @@ export function Modal({ isOpen, onClose, title, children, size = 'md' }) {
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      style={{ background: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(4px)' }}
+      style={{
+        background: 'linear-gradient(135deg, rgba(0,0,0,0.65) 0%, rgba(23,23,23,0.72) 100%)',
+        backdropFilter: 'blur(6px)',
+      }}
       onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}
     >
       <div
@@ -96,16 +121,37 @@ export function Modal({ isOpen, onClose, title, children, size = 'md' }) {
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className={`w-full ${sizes[size]} bg-white rounded-2xl shadow-2xl max-h-[90vh] flex flex-col`}
+        className={`w-full ${sizes[size]} bg-white max-h-[90vh] flex flex-col animate-scale-in`}
+        style={{ borderRadius: 'var(--radius-xl)', boxShadow: '0 32px 80px rgba(0,0,0,0.22), 0 8px 24px rgba(0,0,0,0.12)' }}
         onClick={e => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between p-5 border-b" style={{ borderColor: 'var(--color-border)' }}>
-          <h3 className="font-bold text-base" style={{ color: 'var(--color-black)' }}>{title}</h3>
-          <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-gray-100 transition-colors" aria-label="Tutup">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        {/* Modal header with gold accent bar */}
+        <div
+          className="flex items-center justify-between px-6 py-4 border-b"
+          style={{ borderColor: 'var(--color-border)' }}
+        >
+          <div className="flex items-center gap-3">
+            {/* Gold accent line */}
+            <span
+              className="inline-block w-1 rounded-full"
+              style={{ height: '1.25rem', background: 'linear-gradient(180deg, var(--color-gold) 0%, var(--color-gold-dark) 100%)' }}
+            />
+            <h3 className="font-bold text-base" style={{ color: 'var(--color-black)' }}>{title}</h3>
+          </div>
+          <button
+            onClick={onClose}
+            className="p-1.5 rounded-lg transition-colors"
+            style={{ color: 'var(--color-text-secondary)' }}
+            onMouseEnter={e => e.currentTarget.style.background = '#f3f4f6'}
+            onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
+            aria-label="Tutup"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+              <path d="M18 6L6 18M6 6l12 12"/>
+            </svg>
           </button>
         </div>
-        <div className="overflow-y-auto flex-1 p-5">
+        <div className="overflow-y-auto flex-1 p-6">
           {children}
         </div>
       </div>
@@ -134,14 +180,15 @@ export function ConfirmModal({ isOpen, onConfirm, onCancel, title = 'Konfirmasi'
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      style={{ background: 'rgba(0,0,0,0.5)' }}
+      style={{ background: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(4px)' }}
       onMouseDown={(e) => { if (e.target === e.currentTarget) onCancel(); }}
     >
       <div
         role="alertdialog"
         aria-modal="true"
         aria-label={title}
-        className="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6"
+        className="bg-white max-w-sm w-full p-6 animate-scale-in"
+        style={{ borderRadius: 'var(--radius-xl)', boxShadow: '0 24px 64px rgba(0,0,0,0.18)' }}
       >
         <div className="text-center mb-5">
           <div className="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-3" style={{ background: variant === 'danger' ? '#fef2f2' : '#fffbeb' }}>
@@ -167,67 +214,70 @@ export function Pagination({ page, totalPages, onPageChange }) {
   if (totalPages <= 1) return null;
   const pages = [];
   for (let i = 1; i <= totalPages; i++) pages.push(i);
+
   return (
-    <div className="flex items-center justify-center gap-1 mt-6">
+    <nav className="mt-8 flex items-center justify-center gap-1.5" aria-label="Navigasi halaman">
       <button
+        type="button"
         disabled={page <= 1}
         onClick={() => onPageChange(page - 1)}
-        className="px-3 py-2 rounded-lg text-sm disabled:opacity-40 transition-colors hover:bg-gray-100"
+        className="inline-flex h-10 items-center justify-center gap-1 rounded-lg px-3 text-sm font-medium text-text transition-colors hover:bg-theme-light hover:text-primary-ink disabled:pointer-events-none disabled:opacity-30"
+        aria-label="Halaman sebelumnya"
       >
-        ← Sebelumnya
+        <ChevronLeft size={16} aria-hidden="true" />
+        <span className="hidden sm:inline">Sebelumnya</span>
       </button>
-      {pages.map(p => (
+
+      {pages.map((p) => (
         <button
           key={p}
+          type="button"
           onClick={() => onPageChange(p)}
-          className={`w-9 h-9 rounded-lg text-sm font-medium transition-colors ${p === page ? 'text-black font-bold' : 'hover:bg-gray-100'}`}
-          style={p === page ? { background: 'var(--color-gold)' } : {}}
+          aria-current={p === page ? 'page' : undefined}
+          aria-label={`Halaman ${p}`}
+          className={`inline-flex h-10 w-10 items-center justify-center rounded-lg text-sm font-medium transition-colors ${
+            p === page
+              ? 'bg-primary font-bold text-black shadow-[0_2px_8px_rgba(255,207,0,0.4)]'
+              : 'text-text hover:bg-theme-light hover:text-primary-ink'
+          }`}
         >
           {p}
         </button>
       ))}
+
       <button
+        type="button"
         disabled={page >= totalPages}
         onClick={() => onPageChange(page + 1)}
-        className="px-3 py-2 rounded-lg text-sm disabled:opacity-40 transition-colors hover:bg-gray-100"
+        className="inline-flex h-10 items-center justify-center gap-1 rounded-lg px-3 text-sm font-medium text-text transition-colors hover:bg-theme-light hover:text-primary-ink disabled:pointer-events-none disabled:opacity-30"
+        aria-label="Halaman berikutnya"
       >
-        Selanjutnya →
+        <span className="hidden sm:inline">Selanjutnya</span>
+        <ChevronRight size={16} aria-hidden="true" />
       </button>
-    </div>
+    </nav>
   );
 }
 
 export function SectionHeader({ title, subtitle, center = true }) {
   return (
-    <div className={center ? 'text-center mb-10' : 'mb-8'}>
-      <h2 className="section-title">{title}</h2>
-      {subtitle && <p className="section-subtitle">{subtitle}</p>}
-      <div className={`mt-4 flex ${center ? 'justify-center' : ''}`}>
-        <div className="h-0.5 w-16 rounded-full" style={{ background: 'var(--color-gold)' }} />
-      </div>
+    <div className={center ? 'mb-14 text-center' : 'mb-12'}>
+      <h2 className={`section-heading ${center ? '' : 'bar-left'}`}>{title}</h2>
+      {subtitle && (
+        <p
+          className={`mt-8 max-w-2xl text-sm leading-relaxed text-text md:text-base ${
+            center ? 'mx-auto' : ''
+          }`}
+        >
+          {subtitle}
+        </p>
+      )}
     </div>
   );
 }
 
 export function PageHeader({ title, subtitle, breadcrumbs }) {
-  return (
-    <div className="page-header">
-      <div className="relative z-10 container mx-auto px-4 text-center text-white">
-        {breadcrumbs && (
-          <nav className="flex justify-center mb-4 text-xs text-white/60">
-            {breadcrumbs.map((b, i) => (
-              <span key={i} className="flex items-center gap-1.5">
-                {i > 0 && <span>/</span>}
-                <span className={i === breadcrumbs.length - 1 ? 'text-white/90' : ''}>{b}</span>
-              </span>
-            ))}
-          </nav>
-        )}
-        <h1 className="text-2xl md:text-4xl font-bold text-white mb-3">{title}</h1>
-        {subtitle && <p className="text-sm md:text-base text-white/75 max-w-2xl mx-auto">{subtitle}</p>}
-      </div>
-    </div>
-  );
+  return <BreadcrumbBanner title={title} subtitle={subtitle} breadcrumbs={breadcrumbs} />;
 }
 
 export function FormGroup({ label, required, error, children, hint }) {
@@ -235,27 +285,62 @@ export function FormGroup({ label, required, error, children, hint }) {
     <div className="mb-4">
       {label && (
         <label className="input-label">
-          {label} {required && <span style={{ color: 'var(--color-error)' }}>*</span>}
+          {label}{' '}
+          {required && (
+            <span style={{ color: 'var(--color-error)', fontWeight: 500 }}>*</span>
+          )}
         </label>
       )}
       {children}
-      {hint && <p className="text-xs mt-1" style={{ color: 'var(--color-text-secondary)' }}>{hint}</p>}
-      {error && <p className="text-xs mt-1" style={{ color: 'var(--color-error)' }}>{error}</p>}
+      {hint && (
+        <p className="text-xs mt-1.5 leading-relaxed" style={{ color: 'var(--color-text-secondary)', opacity: 0.85 }}>
+          {hint}
+        </p>
+      )}
+      {error && (
+        <p className="text-xs mt-1.5 font-medium" style={{ color: 'var(--color-error)' }}>
+          {error}
+        </p>
+      )}
     </div>
   );
 }
 
 export function InfoAlert({ type = 'info', children }) {
   const styles = {
-    info: { bg: '#eff6ff', border: '#bfdbfe', text: '#1d4ed8', icon: 'ℹ️' },
-    warning: { bg: '#fffbeb', border: '#fde68a', text: '#92400e', icon: '⚠️' },
-    success: { bg: '#f0fdf4', border: '#bbf7d0', text: '#15803d', icon: '✅' },
-    error: { bg: '#fef2f2', border: '#fecaca', text: '#991b1b', icon: '🚫' },
+    info: {
+      bg: '#eff6ff',
+      border: '#bfdbfe',
+      text: '#1d4ed8',
+      Icon: Info,
+    },
+    warning: {
+      bg: '#fffbeb',
+      border: '#fde68a',
+      text: '#92400e',
+      Icon: AlertTriangle,
+    },
+    success: {
+      bg: '#f0fdf4',
+      border: '#bbf7d0',
+      text: '#15803d',
+      Icon: CheckCircle,
+    },
+    error: {
+      bg: '#fef2f2',
+      border: '#fecaca',
+      text: '#991b1b',
+      Icon: XCircle,
+    },
   };
   const s = styles[type];
+  const IconComponent = s.Icon;
   return (
-    <div className="flex gap-3 p-4 rounded-xl text-sm mb-4" style={{ background: s.bg, border: `1px solid ${s.border}`, color: s.text }}>
-      <span>{s.icon}</span>
+    <div
+      className="flex gap-3 p-4 rounded-xl text-sm mb-4"
+      style={{ background: s.bg, border: `1px solid ${s.border}`, color: s.text }}
+    >
+      <IconComponent size={16} className="flex-shrink-0 mt-0.5" strokeWidth={2} />
       <div>{children}</div>
     </div>
   );

@@ -58,6 +58,16 @@ export const settingsAPI = {
 };
 
 // ============================================================
+// HERO SLIDES (foto latar beranda)
+// ============================================================
+export const heroSlidesAPI = {
+  getAll: (params) => api.get('/hero-slides', { params }),
+  create: (formData) => api.post('/hero-slides', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
+  update: (id, formData) => api.put(`/hero-slides/${id}`, formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
+  delete: (id) => api.delete(`/hero-slides/${id}`),
+};
+
+// ============================================================
 // STAFF / PEGAWAI
 // ============================================================
 export const staffAPI = {

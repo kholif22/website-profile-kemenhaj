@@ -20,6 +20,7 @@ import newsRoutes from './src/backend/routes/news.js';
 import announcementRoutes from './src/backend/routes/announcements.js';
 import agendaRoutes from './src/backend/routes/agendas.js';
 import staffRoutes from './src/backend/routes/staff.js';
+import heroSlideRoutes from './src/backend/routes/heroSlides.js';
 import serviceRoutes from './src/backend/routes/services.js';
 import faqRoutes from './src/backend/routes/faqs.js';
 import complaintRoutes from './src/backend/routes/complaints.js';
@@ -81,7 +82,7 @@ app.use('/uploads', express.static(uploadsDir));
 
 // Health check
 app.get('/api/health', (_req, res) => {
-  res.json({ status: 'ok', message: 'PLHUT Magetan API is running', timestamp: new Date().toISOString() });
+  res.json({ status: 'ok', message: 'Kementerian Haji dan Umrah API is running', timestamp: new Date().toISOString() });
 });
 
 // Routes
@@ -90,6 +91,7 @@ app.use('/api/news', newsRoutes);
 app.use('/api/announcements', announcementRoutes);
 app.use('/api/agendas', agendaRoutes);
 app.use('/api/staff', staffRoutes);
+app.use('/api/hero-slides', heroSlideRoutes);
 app.use('/api/services', serviceRoutes);
 app.use('/api/faqs', faqRoutes);
 app.use('/api/complaints', complaintRoutes);
@@ -175,5 +177,5 @@ app.use((err, _req, res, _next) => {
 await initializeDatabase();
 
 app.listen(PORT, () => {
-  console.log(`PLHUT Magetan Server running on http://localhost:${PORT}`);
+  console.log(`Kementerian Haji dan Umrah Server running on http://localhost:${PORT}`);
 });

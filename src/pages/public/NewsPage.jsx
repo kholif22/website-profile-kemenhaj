@@ -34,7 +34,7 @@ export default function NewsPage() {
 
   useSEO({
     title: activeTab === 'announcements' ? 'Pengumuman Resmi' : 'Berita & Pengumuman',
-    description: 'Berita kegiatan, informasi pelayanan, dan pengumuman resmi PLHUT Kabupaten Magetan.',
+    description: 'Berita kegiatan, informasi pelayanan, dan pengumuman resmi Kementerian Haji dan Umrah Kabupaten Magetan.',
     url: '/berita',
   });
 
@@ -87,19 +87,19 @@ export default function NewsPage() {
     <div className="pb-20">
       <PageHeader
         title="Berita & Pengumuman"
-        subtitle="Pusat informasi kegiatan resmi, siaran pers, dan pengumuman PLHUT Kabupaten Magetan"
+        subtitle="Pusat informasi kegiatan resmi, siaran pers, dan pengumuman Kementerian Haji dan Umrah Kabupaten Magetan"
         breadcrumbs={['Beranda', 'Berita & Pengumuman']}
       />
 
       <div className="container mx-auto px-4 mt-12 max-w-6xl">
         {/* Tab Selector */}
-        <div className="flex border-b border-gray-200 mb-8">
+        <div className="flex border-b border-border mb-8">
           <button
             onClick={() => { setActiveTab('news'); setPage(1); }}
             className={`flex items-center gap-2 pb-3 px-6 font-semibold text-sm transition-all border-b-2 ${
               activeTab === 'news'
-                ? 'border-yellow-600 text-yellow-700'
-                : 'border-transparent text-gray-500 hover:text-gray-800'
+                ? 'border-primary text-primary-ink'
+                : 'border-transparent text-text hover:text-primary-ink'
             }`}
           >
             <Newspaper size={18} /> Berita & Artikel
@@ -108,8 +108,8 @@ export default function NewsPage() {
             onClick={() => { setActiveTab('announcements'); }}
             className={`flex items-center gap-2 pb-3 px-6 font-semibold text-sm transition-all border-b-2 ${
               activeTab === 'announcements'
-                ? 'border-yellow-600 text-yellow-700'
-                : 'border-transparent text-gray-500 hover:text-gray-800'
+                ? 'border-primary text-primary-ink'
+                : 'border-transparent text-text hover:text-primary-ink'
             }`}
           >
             <Megaphone size={18} /> Pengumuman Resmi
@@ -130,12 +130,12 @@ export default function NewsPage() {
                     onChange={(e) => setSearch(e.target.value)}
                     className="input-field pl-10 pr-4 py-2 text-xs"
                   />
-                  <Search size={16} className="absolute left-3 top-3 text-gray-400" />
+                  <Search size={16} className="absolute left-3 top-3 text-text-light" />
                 </form>
 
                 {/* Category Dropdown */}
                 <div className="flex items-center gap-2 w-full md:w-auto">
-                  <span className="text-xs text-gray-500 flex-shrink-0">Kategori:</span>
+                  <span className="text-xs text-text flex-shrink-0">Kategori:</span>
                   <select
                     value={category}
                     onChange={(e) => { setCategory(e.target.value); setPage(1); }}
@@ -165,21 +165,21 @@ export default function NewsPage() {
                     <Link
                       key={item.id}
                       to={`/berita/${item.slug}`}
-                      className="card block overflow-hidden hover:-translate-y-1 transition-transform group flex flex-col justify-between"
+                      className="group flex h-full flex-col justify-between overflow-hidden rounded-2xl bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-card-hover"
                     >
                       <div>
-                        <div className="h-44 w-full bg-stone-100 overflow-hidden relative">
+                        <div className="relative h-48 w-full overflow-hidden bg-theme-light">
                           {item.image ? (
                             <img
                               src={item.image}
                               alt={item.title}
                               loading="lazy"
                               decoding="async"
-                              className="w-full h-full object-contain"
+                              className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
                             />
                           ) : (
-                            <div className="w-full h-full flex items-center justify-center bg-stone-100 text-yellow-600">
-                              <Newspaper size={40} className="opacity-40" />
+                            <div className="flex h-full w-full items-center justify-center bg-theme-light text-primary-dark">
+                              <Newspaper size={40} className="opacity-50" aria-hidden="true" />
                             </div>
                           )}
                           <span className={`absolute top-3 left-3 badge ${categoryClass[item.category] || 'badge-gold'}`}>
@@ -188,19 +188,19 @@ export default function NewsPage() {
                         </div>
 
                         <div className="p-5">
-                          <div className="text-[11px] text-gray-400 mb-2 flex items-center gap-1.5">
-                            <Calendar size={13} /> {formatDate(item.published_at || item.created_at)}
+                          <div className="mb-2 flex items-center gap-1.5 text-[11px] text-text">
+                            <Calendar size={13} aria-hidden="true" /> {formatDate(item.published_at || item.created_at)}
                           </div>
-                          <h3 className="font-bold text-sm text-black group-hover:text-yellow-700 transition-colors line-clamp-2 mb-2 leading-snug">
+                          <h3 className="mb-2 line-clamp-2 text-sm font-semibold leading-snug text-dark transition-colors group-hover:text-primary-ink">
                             {item.title}
                           </h3>
-                          <p className="text-xs text-gray-600 line-clamp-3 leading-relaxed">
+                          <p className="line-clamp-3 text-xs leading-relaxed text-text">
                             {truncate(item.excerpt || stripHtml(item.content), 120)}
                           </p>
                         </div>
                       </div>
 
-                      <div className="px-5 pb-5 pt-2 border-t border-gray-50 flex items-center justify-between text-xs font-semibold text-yellow-700">
+                      <div className="flex items-center justify-between border-t border-border px-5 pb-5 pt-2 text-xs font-semibold text-primary-ink">
                         <span>Baca Selengkapnya</span>
                         <ArrowRight size={14} />
                       </div>
@@ -230,17 +230,17 @@ export default function NewsPage() {
             ) : (
               <div className="space-y-4">
                 {announcements.map((ann) => (
-                  <div key={ann.id} className="card p-6 border-l-4" style={{ borderLeftColor: 'var(--color-gold)' }}>
-                    <div className="flex items-center justify-between gap-4 mb-2">
+                  <div key={ann.id} className="rounded-2xl border border-border border-l-4 border-l-primary bg-white p-6 shadow-card">
+                    <div className="mb-2 flex flex-wrap items-center justify-between gap-4">
                       <div className="flex items-center gap-2">
                         <span className="badge badge-warning text-xs">Penting</span>
-                        <h3 className="font-bold text-base text-black">{ann.title}</h3>
+                        <h3 className="text-base font-semibold text-dark">{ann.title}</h3>
                       </div>
-                      <span className="text-xs text-gray-400">
+                      <span className="text-xs text-text">
                         {formatDate(ann.created_at)}
                       </span>
                     </div>
-                    <div className="text-xs md:text-sm text-gray-700 leading-relaxed whitespace-pre-wrap pl-1">
+                    <div className="whitespace-pre-wrap pl-1 text-xs leading-relaxed text-text md:text-sm">
                       {ann.content}
                     </div>
                   </div>

@@ -109,6 +109,18 @@ export async function initializeDatabase() {
   )`);
   await db.run(`CREATE INDEX IF NOT EXISTS idx_staff_order ON staff(sort_order, id)`);
 
+  // Hero slides (foto latar slider halaman beranda)
+  await db.run(`CREATE TABLE IF NOT EXISTS hero_slides (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    image TEXT NOT NULL,
+    alt_text TEXT,
+    sort_order INTEGER NOT NULL DEFAULT 0,
+    status TEXT NOT NULL DEFAULT 'active' CHECK(status IN ('active','inactive')),
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
+  )`);
+  await db.run(`CREATE INDEX IF NOT EXISTS idx_hero_slides_order ON hero_slides(status, sort_order, id)`);
+
   // Services table
   await db.run(`CREATE TABLE IF NOT EXISTS services (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -194,7 +206,7 @@ export async function initializeDatabase() {
     }
     const hash = await bcrypt.hash(adminPassword, 12);
     await db.run(`INSERT INTO users (name, username, email, password_hash, role) VALUES (?, ?, ?, ?, 'admin')`,
-      ['Administrator PLHUT', adminUsername, adminEmail, hash]);
+      ['Administrator Kementerian Haji dan Umrah', adminUsername, adminEmail, hash]);
     console.log(`Akun admin awal dibuat (email: ${adminEmail}${adminUsername ? `, username: ${adminUsername}` : ''}).`);
     if (generated) {
       console.warn('=== SANDI ADMIN AWAL (hanya ditampilkan sekali) ===');
@@ -228,27 +240,27 @@ export async function initializeDatabase() {
 
   // Seed default site settings
   const defaultSettings = [
-    ['site_name', 'Pusat Layanan Haji dan Umrah Terpadu Kabupaten Magetan'],
-    ['site_short_name', 'PLHUT Magetan'],
+    ['site_name', 'Kementerian Haji dan Umrah Kabupaten Magetan'],
+    ['site_short_name', 'Kementerian Haji dan Umrah'],
     ['site_description', 'Pusat informasi resmi pelayanan haji dan umrah Kabupaten Magetan'],
     ['site_address', '[Alamat kantor akan diisi setelah verifikasi]'],
     ['site_phone', '[Nomor telepon akan diisi setelah verifikasi]'],
     ['site_email', '[Email resmi akan diisi setelah verifikasi]'],
     ['site_hours', 'Senin - Jumat: 08.00 - 16.00 WIB'],
-    ['site_hero_title', 'Pusat Layanan Haji dan Umrah Terpadu Kabupaten Magetan'],
+    ['site_hero_title', 'Kementerian Haji dan Umrah Kabupaten Magetan'],
     ['site_hero_subtitle', 'Melayani masyarakat Kabupaten Magetan dalam urusan ibadah haji dan umrah dengan profesional, transparan, dan amanah.'],
     ['site_welcome_name', '[Nama Pimpinan — akan diisi setelah verifikasi]'],
     ['site_welcome_title', '[Jabatan Pimpinan — akan diisi setelah verifikasi]'],
-    ['site_welcome_text', 'Selamat datang di website resmi Pusat Layanan Haji dan Umrah Terpadu Kabupaten Magetan. Website ini hadir untuk memberikan kemudahan akses informasi pelayanan haji dan umrah bagi masyarakat Kabupaten Magetan.'],
+    ['site_welcome_text', 'Selamat datang di website resmi Kementerian Haji dan Umrah Kabupaten Magetan. Website ini hadir untuk memberikan kemudahan akses informasi pelayanan haji dan umrah bagi masyarakat Kabupaten Magetan.'],
     ['site_welcome_photo', ''],
-    ['profile_history', 'Pusat Layanan Haji dan Umrah Terpadu (PLHUT) Kabupaten Magetan didirikan sebagai wujud komitmen Kementerian Agama dalam menghadirkan pelayanan publik yang terintegrasi, transparan, akuntabel, dan nyaman bagi seluruh calon jemaah haji dan umrah.\n\nKeberadaan gedung PLHUT di Kabupaten Magetan mempertemukan seluruh proses administrasi pelayanan haji dalam satu atap, mulai dari pendaftaran setoran awal di Bank Penerima Setoran (BPS BPIH), verifikasi berkas, pemindaian biometrik (foto dan sidik jari), hingga penerimaan Surat Pendaftaran Pergi Haji (SPPH).\n\nDengan mengedepankan prinsip pelayanan prima dan nilai-nilai keislaman, PLHUT siap melayani masyarakat Magetan dengan sepenuh hati demi kenyamanan dan kelancaran ibadah ke Tanah Suci.'],
+    ['profile_history', 'Kementerian Haji dan Umrah Kabupaten Magetan didirikan sebagai wujud komitmen pemerintah dalam menghadirkan pelayanan publik yang terintegrasi, transparan, akuntabel, dan nyaman bagi seluruh calon jemaah haji dan umrah.\n\nKeberadaan gedung Kementerian Haji dan Umrah di Kabupaten Magetan mempertemukan seluruh proses administrasi pelayanan haji dalam satu atap, mulai dari pendaftaran setoran awal di Bank Penerima Setoran (BPS BPIH), verifikasi berkas, pemindaian biometrik (foto dan sidik jari), hingga penerimaan Surat Pendaftaran Pergi Haji (SPPH).\n\nDengan mengedepankan prinsip pelayanan prima dan nilai-nilai keislaman, Kementerian Haji dan Umrah siap melayani masyarakat Magetan dengan sepenuh hati demi kenyamanan dan kelancaran ibadah ke Tanah Suci.'],
     ['profile_vision', 'Terwujudnya pelayanan haji dan umrah yang profesional, transparan, akuntabel, berkeadilan, dan memberikan rasa aman serta kepuasan bagi masyarakat Kabupaten Magetan.'],
     ['profile_mission', 'Meningkatkan kualitas tata kelola pelayanan pendaftaran dan pembatalan haji.\nMenyelenggarakan pembinaan manasik haji yang komprehensif dan mandiri.\nMemberikan pengawasan dan advokasi perlindungan bagi jemaah umrah.\nMemanfaatkan teknologi informasi untuk keterbukaan informasi publik yang cepat dan akurat.'],
     ['profile_duties', 'Pelayanan Administrasi|Melaksanakan pendaftaran, verifikasi dokumen, pembatalan, dan pelimpahan porsi calon jemaah haji.\nPembinaan & Manasik|Merencanakan dan menyelenggarakan bimbingan manasik haji reguler tingkat kabupaten dan kecamatan.\nAdvokasi & Pengawasan Umrah|Sosialisasi legalitas Penyelenggara Perjalanan Ibadah Umrah (PPIU) serta fasilitasi pengaduan jemaah.\nLayanan Terpadu Satu Atap|Koordinasi bersama BPS BPIH, Dinas Kesehatan, dan instansi terkait keberangkatan jemaah haji.'],
     ['profile_units', 'Loket Pendaftaran & Biometrik Haji\nLoket BPS BPIH Terpadu\nRuang Konsultasi & Advokasi Jemaah\nAula Pertemuan & Bimbingan Manasik'],
     ['profile_office_photo', ''],
-    ['profile_office_photo_caption', 'Gedung PLHUT Kabupaten Magetan'],
-    ['site_footer_text', '© 2025 PLHUT Kabupaten Magetan. Seluruh informasi bersifat resmi dan akurat.'],
+    ['profile_office_photo_caption', 'Gedung Kementerian Haji dan Umrah Kabupaten Magetan'],
+    ['site_footer_text', '© 2025 Kementerian Haji dan Umrah Kabupaten Magetan. Seluruh informasi bersifat resmi dan akurat.'],
     ['site_facebook', ''],
     ['site_instagram', ''],
     ['site_youtube', ''],
@@ -264,7 +276,7 @@ export async function initializeDatabase() {
     const admin = await db.get(`SELECT id FROM users WHERE role = 'admin' LIMIT 1`);
     const adminId = admin?.id || 1;
     const demoArticles = [
-      { title: '[DEMO] Sosialisasi Pelayanan Haji Tahun 2025', slug: 'demo-sosialisasi-haji-2025', excerpt: 'Konten demonstrasi. Kantor Kementerian Agama Kabupaten Magetan menggelar sosialisasi pelayanan haji untuk masyarakat.', content: '<p><em>Ini adalah konten demonstrasi. Harap ganti dengan berita resmi.</em></p><p>Kantor Kementerian Agama Kabupaten Magetan menggelar kegiatan sosialisasi pelayanan haji kepada masyarakat sebagai upaya meningkatkan pemahaman terkait prosedur dan persyaratan ibadah haji.</p>', category: 'Pelayanan Haji', status: 'published', published_at: new Date().toISOString() },
+      { title: '[DEMO] Sosialisasi Pelayanan Haji Tahun 2025', slug: 'demo-sosialisasi-haji-2025', excerpt: 'Konten demonstrasi. Kantor Kementerian Haji dan Umrah Kabupaten Magetan menggelar sosialisasi pelayanan haji untuk masyarakat.', content: '<p><em>Ini adalah konten demonstrasi. Harap ganti dengan berita resmi.</em></p><p>Kantor Kementerian Haji dan Umrah Kabupaten Magetan menggelar kegiatan sosialisasi pelayanan haji kepada masyarakat sebagai upaya meningkatkan pemahaman terkait prosedur dan persyaratan ibadah haji.</p>', category: 'Pelayanan Haji', status: 'published', published_at: new Date().toISOString() },
       { title: '[DEMO] Jadwal Manasik Haji Kabupaten Magetan', slug: 'demo-jadwal-manasik-haji', excerpt: 'Konten demonstrasi. Informasi jadwal manasik haji untuk jemaah Kabupaten Magetan.', content: '<p><em>Ini adalah konten demonstrasi. Harap ganti dengan informasi resmi.</em></p><p>Berikut adalah informasi jadwal pelaksanaan manasik haji untuk jemaah calon haji Kabupaten Magetan.</p>', category: 'Manasik', status: 'published', published_at: new Date().toISOString() },
       { title: '[DEMO] Panduan Pemilihan PPIU Berizin', slug: 'demo-panduan-ppiu-berizin', excerpt: 'Konten demonstrasi. Panduan bagi masyarakat dalam memilih Penyelenggara Perjalanan Ibadah Umrah yang memiliki izin resmi.', content: '<p><em>Ini adalah konten demonstrasi. Harap ganti dengan informasi resmi.</em></p><p>Masyarakat diimbau untuk selalu memilih PPIU yang telah memiliki izin resmi dari Kementerian Agama Republik Indonesia.</p>', category: 'Pelayanan Umrah', status: 'published', published_at: new Date().toISOString() },
     ];
@@ -314,7 +326,7 @@ export async function initializeDatabase() {
         category: 'haji',
         description: 'Pelayanan administrasi pendaftaran porsi haji baru dan pengajuan pembatalan atau pelimpahan porsi sesuai regulasi.',
         requirements: '1. KTP elektronik domisili Kabupaten Magetan\n2. Kartu Keluarga (KK)\n3. Akta Kelahiran / Buku Nikah / Ijazah\n4. Buku Tabungan Haji dari BPS BPIH yang ditunjuk\n5. Pasfoto berwarna latar belakang putih 3x4 dan 4x6',
-        procedure: '1. Calon jemaah membuka rekening tabungan haji di BPS BPIH dan menyetor setoran awal BPIH.\n2. Calon jemaah mendatangi kantor PLHUT Magetan dengan membawa berkas lengkap.\n3. Petugas melakukan verifikasi berkas, pemindaian biometrik, dan penginputan data.\n4. Calon jemaah menerima Surat Pendaftaran Pergi Haji (SPPH) dan nomor porsi resmi.',
+        procedure: '1. Calon jemaah membuka rekening tabungan haji di BPS BPIH dan menyetor setoran awal BPIH.\n2. Calon jemaah mendatangi kantor Kementerian Haji dan Umrah dengan membawa berkas lengkap.\n3. Petugas melakukan verifikasi berkas, pemindaian biometrik, dan penginputan data.\n4. Calon jemaah menerima Surat Pendaftaran Pergi Haji (SPPH) dan nomor porsi resmi.',
         official_url: 'https://haji.kemenag.go.id',
         status: 'active'
       },
@@ -323,7 +335,7 @@ export async function initializeDatabase() {
         category: 'haji',
         description: 'Bimbingan berkala dan konsultasi tata cara pelaksanaan ibadah haji reguler tingkat kecamatan dan kabupaten.',
         requirements: '1. Terdaftar sebagai jemaah berhak berangkat tahun berjalan\n2. Membawa bukti SPPH atau bukti pelunasan',
-        procedure: '1. Menerima undangan jadwal manasik dari KUA / PLHUT.\n2. Mengikuti sesi pembinaan di tingkat KUA kecamatan dan tingkat kabupaten.',
+        procedure: '1. Menerima undangan jadwal manasik dari KUA / Kementerian Haji dan Umrah.\n2. Mengikuti sesi pembinaan di tingkat KUA kecamatan dan tingkat kabupaten.',
         official_url: 'https://haji.kemenag.go.id',
         status: 'active'
       },
@@ -331,7 +343,7 @@ export async function initializeDatabase() {
         title: 'Informasi dan Edukasi Penyelenggara Perjalanan Ibadah Umrah (PPIU)',
         category: 'umrah',
         description: 'Layanan konsultasi legalitas travel umrah berizin resmi Kemenag serta advokasi perlindungan jemaah umrah.',
-        requirements: '1. Konsultasi langsung ke petugas PLHUT atau secara daring melalui sistem pengaduan/informasi.',
+        requirements: '1. Konsultasi langsung ke petugas Kementerian Haji dan Umrah atau secara daring melalui sistem pengaduan/informasi.',
         procedure: '1. Cek legalitas izin PPIU melalui aplikasi Siskopatuh / portal resmi Kemenag.\n2. Pastikan program 5 Pasti Umrah terpenuhi (Pasti Travelnya, Pasti Jadwalnya, Pasti Terbangnya, Pasti Hotelnya, Pasti Visanya).',
         official_url: 'https://simpu.kemenag.go.id',
         status: 'active'
@@ -346,5 +358,5 @@ export async function initializeDatabase() {
     }
   }
 
-  console.log('Database PLHUT Magetan berhasil diinisialisasi.');
+  console.log('Database Kementerian Haji dan Umrah berhasil diinisialisasi.');
 }

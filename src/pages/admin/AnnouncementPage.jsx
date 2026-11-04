@@ -28,7 +28,7 @@ export default function AnnouncementPage() {
   const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
-    document.title = 'Manajemen Pengumuman - PLHUT Admin';
+    document.title = 'Manajemen Pengumuman - Kementerian Haji dan Umrah';
     fetchAnnouncements();
   }, []);
 
@@ -115,8 +115,8 @@ export default function AnnouncementPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold text-black">Manajemen Pengumuman Resmi</h1>
-          <p className="text-xs text-gray-500">Kelola maklumat penting dan pengumuman instansi</p>
+          <h1 className="text-xl font-bold text-dark">Manajemen Pengumuman Resmi</h1>
+          <p className="text-xs text-text">Kelola maklumat penting dan pengumuman instansi</p>
         </div>
         <button
           onClick={openCreateForm}
@@ -157,14 +157,14 @@ export default function AnnouncementPage() {
                 {announcements.map((item) => (
                   <tr key={item.id}>
                     <td>
-                      <strong className="block text-black font-semibold text-xs mb-0.5">{item.title}</strong>
-                      <span className="text-[11px] text-gray-500 line-clamp-1">{item.content}</span>
+                      <strong className="block text-dark font-semibold text-xs mb-0.5">{item.title}</strong>
+                      <span className="text-[11px] text-text line-clamp-1">{item.content}</span>
                     </td>
-                    <td className="text-xs text-gray-600 whitespace-nowrap">
+                    <td className="text-xs text-text whitespace-nowrap">
                       {item.start_date || item.end_date ? (
                         <span>{formatDate(item.start_date)} s.d {formatDate(item.end_date)}</span>
                       ) : (
-                        <span className="text-gray-400">Selamanya</span>
+                        <span className="text-text-light">Selamanya</span>
                       )}
                     </td>
                     <td>
@@ -172,7 +172,7 @@ export default function AnnouncementPage() {
                         {item.status === 'active' ? 'Aktif' : 'Nonaktif'}
                       </span>
                     </td>
-                    <td className="text-xs text-gray-700">
+                    <td className="text-xs text-text">
                       Tingkat {item.priority || 1}
                     </td>
                     <td>
@@ -184,7 +184,7 @@ export default function AnnouncementPage() {
                       <div className="flex items-center justify-end gap-1.5">
                         <button
                           onClick={() => openEditForm(item)}
-                          className="p-1.5 rounded-lg hover:bg-stone-100 text-stone-700 transition-colors"
+                          className="p-1.5 rounded-lg hover:bg-theme-light text-text transition-colors"
                           title="Edit" aria-label="Edit pengumuman"
                         >
                           <Edit3 size={15} />
@@ -298,7 +298,7 @@ export default function AnnouncementPage() {
             </div>
           </div>
 
-          <div className="flex items-center justify-end gap-3 pt-4 border-t border-gray-100">
+          <div className="flex items-center justify-end gap-3 pt-4 border-t border-border">
             <button
               type="button"
               onClick={() => setFormOpen(false)}

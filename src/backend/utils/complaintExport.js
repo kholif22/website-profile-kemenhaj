@@ -13,7 +13,7 @@ import {
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const SITE_NAME = 'PLHUT Kabupaten Magetan';
+const SITE_NAME = 'Kementerian Haji dan Umrah Kabupaten Magetan';
 const FONT_REGULAR = path.join(__dirname, '../assets/fonts/NotoSans-Regular.ttf');
 const FONT_BOLD = path.join(__dirname, '../assets/fonts/NotoSans-Bold.ttf');
 
@@ -238,7 +238,7 @@ export async function generateComplaintPdf({
       Title: 'Laporan Rekap Pengaduan Masyarakat',
       Author: settings.site_name || SITE_NAME,
       Subject: formatFilterSummary(filters),
-      Creator: 'Sistem PLHUT Kabupaten Magetan',
+      Creator: 'Sistem Kementerian Haji dan Umrah Kabupaten Magetan',
     },
   });
 

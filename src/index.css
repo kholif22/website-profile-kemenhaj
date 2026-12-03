@@ -307,14 +307,14 @@
 
   /* Jarak vertikal section standar. */
   .section {
-    padding-top: 4rem;
-    padding-bottom: 4rem;
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
   }
 
   @media (min-width: 768px) {
     .section {
-      padding-top: 5rem;
-      padding-bottom: 5rem;
+      padding-top: 3rem;
+      padding-bottom: 3rem;
     }
   }
 
@@ -343,12 +343,12 @@
     color: var(--color-black);
     line-height: 1.2;
     letter-spacing: -0.01em;
-    font-size: 1.55rem;
+    font-size: 1.4rem;
   }
 
   @media (min-width: 768px) {
     .section-heading {
-      font-size: 2.1rem;
+      font-size: 1.85rem;
     }
   }
 
@@ -356,9 +356,9 @@
     content: '';
     position: absolute;
     left: 50%;
-    bottom: -1rem;
-    width: 70px;
-    height: 4px;
+    bottom: -0.8rem;
+    width: 60px;
+    height: 3px;
     border-radius: 30px;
     background: var(--color-gold);
     transform: translateX(-50%);
@@ -373,7 +373,7 @@
   .feature-card {
     position: relative;
     height: 100%;
-    padding: 2.75rem 1.75rem 2.25rem;
+    padding: 1.5rem 1.25rem 1.25rem;
     background: var(--color-white);
     border: 1px solid transparent;
     border-radius: 12px;
@@ -393,11 +393,11 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 80px;
-    height: 80px;
+    width: 56px;
+    height: 56px;
     overflow: hidden;
     border: 1px solid #FFF7E0;
-    border-radius: 12px;
+    border-radius: 10px;
     color: var(--color-gold-ink);
   }
 
@@ -506,7 +506,7 @@
   .page-header {
     position: relative;
     overflow: hidden;
-    padding: 4.5rem 0 4rem;
+    padding: 3rem 0 2.75rem;
     background: var(--color-theme-light);
     border-bottom: 1px solid var(--color-border);
   }
@@ -699,6 +699,16 @@
   .bg-gold { background-color: var(--color-gold) !important; }
   .bg-plhut-black { background-color: var(--color-black) !important; }
   .bg-plhut-bg { background-color: var(--color-bg) !important; }
+
+  /* Carousel horizontal tanpa scrollbar yang terlihat. */
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 /* ============================================

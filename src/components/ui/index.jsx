@@ -261,11 +261,11 @@ export function Pagination({ page, totalPages, onPageChange }) {
 
 export function SectionHeader({ title, subtitle, center = true }) {
   return (
-    <div className={center ? 'mb-14 text-center' : 'mb-12'}>
+    <div className={center ? 'mb-8 text-center' : 'mb-7'}>
       <h2 className={`section-heading ${center ? '' : 'bar-left'}`}>{title}</h2>
       {subtitle && (
         <p
-          className={`mt-8 max-w-2xl text-sm leading-relaxed text-text md:text-base ${
+          className={`mt-6 max-w-2xl text-sm leading-relaxed text-text md:text-base ${
             center ? 'mx-auto' : ''
           }`}
         >

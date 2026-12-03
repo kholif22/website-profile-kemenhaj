@@ -58,15 +58,19 @@ export function DecorativePanel({
   tone = 'light',
   showWave = true,
   showCircles = true,
+  background = null,
 }) {
   const backgrounds = {
     light: 'bg-theme-light',
     white: 'bg-white',
     primary: 'bg-primary',
+    dark: 'bg-plhut-black',
   };
 
   return (
     <div className={`relative overflow-hidden rounded-2xl ${backgrounds[tone] || backgrounds.light} ${className}`}>
+      {background}
+
       {showWave && (
         <WaveLines className="pointer-events-none absolute inset-0 h-full w-full opacity-60" />
       )}

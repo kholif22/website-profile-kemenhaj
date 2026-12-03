@@ -5,6 +5,12 @@ import { authenticateToken, requireAdmin, optionalAuth } from '../middleware/aut
 import { upload } from '../middleware/upload.js';
 import { logActivity } from '../middleware/activityLogger.js';
 import { removeUploadedFile } from '../utils/files.js';
+import {
+  processHeroSlideUpload,
+  HERO_SLIDE_WIDTH,
+  HERO_SLIDE_HEIGHT,
+  HERO_SLIDE_RATIO_LABEL,
+} from '../utils/heroSlideImage.js';
 
 const router = express.Router();
 
@@ -57,10 +63,13 @@ router.post('/', authenticateToken, requireAdmin, upload.single('image'), valida
     return res.status(400).json({ error: 'Berkas foto slide wajib dipilih.' });
   }
 
+  let processed = null;
+
   try {
     const db = await getDatabase();
     const { alt_text, status = 'active' } = req.body;
-    const image = `/uploads/${req.file.filename}`;
+    processed = await processHeroSlideUpload(req.file);
+    const image = processed.image;
 
     // Bila urutan dikosongkan, letakkan slide baru di posisi terakhir.
     let order;
@@ -77,11 +86,19 @@ router.post('/', authenticateToken, requireAdmin, upload.single('image'), valida
     );
 
     await logActivity(req.user.id, req.user.name, `Menambahkan foto slider beranda`, 'hero_slide', result.lastID, image);
-    res.status(201).json({ id: result.lastID, image, message: 'Foto slide berhasil ditambahkan.' });
+    res.status(201).json({
+      id: result.lastID,
+      image,
+      width: processed.width,
+      height: processed.height,
+      ratio: HERO_SLIDE_RATIO_LABEL,
+      message: `Foto slide berhasil ditambahkan dan dipotong otomatis ke ${HERO_SLIDE_WIDTH}×${HERO_SLIDE_HEIGHT} px.`,
+    });
   } catch (err) {
-    if (req.file) await removeUploadedFile(req.file.filename);
+    if (processed?.filename) await removeUploadedFile(processed.filename);
+    else if (req.file) await removeUploadedFile(req.file.filename);
     console.error(err);
-    res.status(500).json({ error: 'Kesalahan server.' });
+    res.status(500).json({ error: 'Gagal memproses foto slide. Pastikan file gambar tidak rusak.' });
   }
 });
 
@@ -93,6 +110,8 @@ router.put('/:id', authenticateToken, requireAdmin, upload.single('image'), vali
     return res.status(400).json({ errors: errors.array() });
   }
 
+  let processed = null;
+
   try {
     const db = await getDatabase();
     const existing = await db.get(`SELECT * FROM hero_slides WHERE id = ?`, [req.params.id]);
@@ -102,7 +121,9 @@ router.put('/:id', authenticateToken, requireAdmin, upload.single('image'), vali
     }
 
     const { alt_text, status } = req.body;
-    const image = req.file ? `/uploads/${req.file.filename}` : existing.image;
+    if (req.file) processed = await processHeroSlideUpload(req.file);
+
+    const image = processed ? processed.image : existing.image;
     const order = req.body.sort_order === undefined || req.body.sort_order === ''
       ? existing.sort_order
       : parseInt(req.body.sort_order, 10) || 0;
@@ -115,14 +136,23 @@ router.put('/:id', authenticateToken, requireAdmin, upload.single('image'), vali
     );
 
     // Hapus berkas lama hanya setelah data baru tersimpan.
-    if (req.file && existing.image) await removeUploadedFile(existing.image);
+    if (processed && existing.image) await removeUploadedFile(existing.image);
 
     await logActivity(req.user.id, req.user.name, `Memperbarui foto slider beranda`, 'hero_slide', req.params.id, image);
-    res.json({ message: 'Foto slide berhasil diperbarui.', image });
+    res.json({
+      message: processed
+        ? `Foto slide berhasil diperbarui dan dipotong otomatis ke ${HERO_SLIDE_WIDTH}×${HERO_SLIDE_HEIGHT} px.`
+        : 'Foto slide berhasil diperbarui.',
+      image,
+      width: processed?.width,
+      height: processed?.height,
+      ratio: HERO_SLIDE_RATIO_LABEL,
+    });
   } catch (err) {
-    if (req.file) await removeUploadedFile(req.file.filename);
+    if (processed?.filename) await removeUploadedFile(processed.filename);
+    else if (req.file) await removeUploadedFile(req.file.filename);
     console.error(err);
-    res.status(500).json({ error: 'Kesalahan server.' });
+    res.status(500).json({ error: 'Gagal memproses foto slide. Pastikan file gambar tidak rusak.' });
   }
 });
 

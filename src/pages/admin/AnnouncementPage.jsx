@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { announcementsAPI } from '../../services/api';
 import { LoadingSpinner, EmptyState, Modal, ConfirmModal, Badge } from '../../components/ui/index';
+import useFilePreview from '../../hooks/useFilePreview';
 import { formatDate } from '../../utils/helpers';
-import { Plus, Megaphone, Edit3, Trash2, Calendar, CheckCircle2, XCircle } from 'lucide-react';
+import { Plus, Megaphone, Edit3, Trash2, Calendar, CheckCircle2, XCircle, ImagePlus, Upload } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 export default function AnnouncementPage() {
@@ -20,8 +21,12 @@ export default function AnnouncementPage() {
     end_date: '',
     status: 'active',
     show_on_home: 1,
+    image: '',
   });
+  const [imageFile, setImageFile] = useState(null);
+  const [removeImage, setRemoveImage] = useState(false);
   const [saving, setSaving] = useState(false);
+  const imagePreview = useFilePreview(imageFile);
 
   // Delete State
   const [deleteId, setDeleteId] = useState(null);
@@ -45,6 +50,8 @@ export default function AnnouncementPage() {
 
   const openCreateForm = () => {
     setEditingItem(null);
+    setImageFile(null);
+    setRemoveImage(false);
     setFormData({
       title: '',
       content: '',
@@ -53,12 +60,15 @@ export default function AnnouncementPage() {
       end_date: '',
       status: 'active',
       show_on_home: 1,
+      image: '',
     });
     setFormOpen(true);
   };
 
   const openEditForm = (item) => {
     setEditingItem(item);
+    setImageFile(null);
+    setRemoveImage(false);
     setFormData({
       title: item.title,
       content: item.content,
@@ -67,6 +77,7 @@ export default function AnnouncementPage() {
       end_date: item.end_date || '',
       status: item.status,
       show_on_home: item.show_on_home ? 1 : 0,
+      image: item.image || '',
     });
     setFormOpen(true);
   };
@@ -80,11 +91,19 @@ export default function AnnouncementPage() {
 
     setSaving(true);
     try {
+      const payload = new FormData();
+      Object.entries(formData).forEach(([key, value]) => {
+        if (key === 'image') return;
+        payload.append(key, value ?? '');
+      });
+      if (imageFile) payload.append('image', imageFile);
+      if (removeImage) payload.append('remove_image', '1');
+
       if (editingItem) {
-        await announcementsAPI.update(editingItem.id, formData);
+        await announcementsAPI.update(editingItem.id, payload);
         toast.success('Pengumuman berhasil diperbarui.');
       } else {
-        await announcementsAPI.create(formData);
+        await announcementsAPI.create(payload);
         toast.success('Pengumuman berhasil ditambahkan.');
       }
       setFormOpen(false);
@@ -94,6 +113,12 @@ export default function AnnouncementPage() {
     } finally {
       setSaving(false);
     }
+  };
+
+  const clearAnnouncementImage = () => {
+    setImageFile(null);
+    setRemoveImage(true);
+    setFormData((prev) => ({ ...prev, image: '' }));
   };
 
   const confirmDelete = async () => {
@@ -157,8 +182,24 @@ export default function AnnouncementPage() {
                 {announcements.map((item) => (
                   <tr key={item.id}>
                     <td>
-                      <strong className="block text-dark font-semibold text-xs mb-0.5">{item.title}</strong>
-                      <span className="text-[11px] text-text line-clamp-1">{item.content}</span>
+                      <div className="flex items-center gap-3">
+                        {item.image ? (
+                          <img
+                            src={item.image}
+                            alt=""
+                            className="h-11 w-16 flex-shrink-0 rounded-lg border border-border object-cover"
+                            loading="lazy"
+                          />
+                        ) : (
+                          <span className="flex h-11 w-16 flex-shrink-0 items-center justify-center rounded-lg border border-border bg-theme-light text-primary-dark">
+                            <ImagePlus size={18} aria-hidden="true" />
+                          </span>
+                        )}
+                        <div className="min-w-0">
+                          <strong className="block text-dark font-semibold text-xs mb-0.5">{item.title}</strong>
+                          <span className="text-[11px] text-text line-clamp-1">{item.content}</span>
+                        </div>
+                      </div>
                     </td>
                     <td className="text-xs text-text whitespace-nowrap">
                       {item.start_date || item.end_date ? (
@@ -236,6 +277,56 @@ export default function AnnouncementPage() {
               value={formData.content}
               onChange={(e) => setFormData({ ...formData, content: e.target.value })}
             />
+          </div>
+
+          <div>
+            <label className="input-label">Foto Pengumuman (Opsional)</label>
+            <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+              <div className="h-24 w-36 flex-shrink-0 overflow-hidden rounded-xl border border-border bg-theme-light">
+                {(imagePreview || (!removeImage && formData.image)) ? (
+                  <img
+                    src={imagePreview || formData.image}
+                    alt="Pratinjau foto pengumuman"
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <div className="flex h-full w-full flex-col items-center justify-center gap-1 text-text-light">
+                    <ImagePlus size={24} aria-hidden="true" />
+                    <span className="text-[10px]">Belum ada foto</span>
+                  </div>
+                )}
+              </div>
+              <div className="space-y-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <label className="btn-secondary text-xs py-2 px-3.5 cursor-pointer inline-flex items-center gap-1.5">
+                    <Upload size={14} />
+                    {(formData.image && !removeImage) || imagePreview ? 'Ganti Foto' : 'Pilih Foto'}
+                    <input
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp,image/gif"
+                      className="hidden"
+                      onChange={(e) => {
+                        setImageFile(e.target.files[0] || null);
+                        setRemoveImage(false);
+                      }}
+                    />
+                  </label>
+                  {(imagePreview || (formData.image && !removeImage)) && (
+                    <button
+                      type="button"
+                      onClick={clearAnnouncementImage}
+                      className="inline-flex items-center gap-1 rounded-lg border border-red-200 px-2.5 py-1.5 text-xs text-red-600 transition-colors hover:bg-red-50"
+                    >
+                      <Trash2 size={13} /> Hapus foto
+                    </button>
+                  )}
+                </div>
+                <p className="text-[11px] leading-relaxed text-text">
+                  JPG, PNG, WEBP, atau GIF (maks. 5 MB). Jika kosong, kartu pengumuman memakai
+                  latar dekoratif.
+                </p>
+              </div>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

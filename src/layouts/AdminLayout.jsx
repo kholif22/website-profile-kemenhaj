@@ -1,9 +1,10 @@
 import React, { useState, Suspense } from 'react';
-import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { usersAPI } from '../services/api';
 import { Modal } from '../components/ui/index';
 import PageFallback from '../components/PageFallback';
+import ErrorBoundary from '../components/ErrorBoundary';
 import toast from 'react-hot-toast';
 import {
   LayoutDashboard, Newspaper, Megaphone, CalendarDays, BookOpen,
@@ -29,6 +30,7 @@ const menuItems = [
 export default function AdminLayout() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [mobileSidebar, setMobileSidebar] = useState(false);
 
@@ -210,9 +212,11 @@ export default function AdminLayout() {
         {/* Page content */}
         <main className="flex-1 overflow-y-auto">
           <div className="p-4 md:p-6">
-            <Suspense fallback={<PageFallback />}>
-              <Outlet />
-            </Suspense>
+            <ErrorBoundary key={pathname}>
+              <Suspense fallback={<PageFallback />}>
+                <Outlet />
+              </Suspense>
+            </ErrorBoundary>
           </div>
         </main>
       </div>

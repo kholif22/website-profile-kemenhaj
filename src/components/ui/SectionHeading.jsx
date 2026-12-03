@@ -26,7 +26,7 @@ export default function SectionHeading({
       </TitleTag>
       {description && (
         <p
-          className={`mt-8 max-w-2xl text-sm leading-relaxed text-text md:text-base ${
+          className={`mt-6 max-w-2xl text-sm leading-relaxed text-text md:text-base ${
             centered ? 'mx-auto' : ''
           }`}
         >

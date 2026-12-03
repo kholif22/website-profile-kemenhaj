@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { settingsAPI } from '../../services/api';
 import { useSiteSettings } from '../../hooks/useSiteSettings';
 import { LoadingSpinner, FormGroup, Modal } from '../../components/ui/index';
-import { Settings, Save, Building, Phone, Globe, MessageSquare, Share2, UserRound, Trash2, Upload, RefreshCw } from 'lucide-react';
+import { Settings, Save, Building, Phone, MessageSquare, Share2, UserRound, Trash2, Upload } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 export default function SiteSettingsPage() {
@@ -12,6 +12,7 @@ export default function SiteSettingsPage() {
   const [saving, setSaving] = useState(false);
   const [leaderPhotoFile, setLeaderPhotoFile] = useState(null);
   const [leaderPhotoPreview, setLeaderPhotoPreview] = useState(null);
+  const [autoRemoveBg, setAutoRemoveBg] = useState(true);
   const [deletingPhoto, setDeletingPhoto] = useState(false);
   const [confirmDeletePhoto, setConfirmDeletePhoto] = useState(false);
 
@@ -52,14 +53,22 @@ export default function SiteSettingsPage() {
     setSaving(true);
     try {
       const nextData = { ...formData };
+      let photoWarning = '';
       if (leaderPhotoFile) {
-        const res = await settingsAPI.uploadPhoto('site_welcome_photo', leaderPhotoFile);
+        const res = await settingsAPI.uploadPhoto('site_welcome_photo', leaderPhotoFile, {
+          removeBg: autoRemoveBg,
+        });
         nextData.site_welcome_photo = res.data.url;
+        nextData.site_welcome_photo_cutout = res.data.cutoutUrl || '';
+        photoWarning = res.data.warning || '';
         setLeaderPhotoFile(null);
       }
       await settingsAPI.update(nextData);
       setFormData(nextData);
       updateGlobalSettings((prev) => ({ ...prev, ...nextData }));
+      if (photoWarning) {
+        toast(photoWarning, { icon: '⚠️', duration: 6000 });
+      }
       toast.success('Pengaturan website berhasil disimpan dan diperbarui.');
     } catch (err) {
       toast.error(err.response?.data?.error || 'Gagal menyimpan pengaturan.');
@@ -72,8 +81,8 @@ export default function SiteSettingsPage() {
     setDeletingPhoto(true);
     try {
       await settingsAPI.deletePhoto('site_welcome_photo');
-      setFormData((prev) => ({ ...prev, site_welcome_photo: '' }));
-      updateGlobalSettings((prev) => ({ ...prev, site_welcome_photo: '' }));
+      setFormData((prev) => ({ ...prev, site_welcome_photo: '', site_welcome_photo_cutout: '' }));
+      updateGlobalSettings((prev) => ({ ...prev, site_welcome_photo: '', site_welcome_photo_cutout: '' }));
       setLeaderPhotoFile(null);
       setConfirmDeletePhoto(false);
       toast.success('Foto kepala kantor berhasil dihapus.');
@@ -135,32 +144,6 @@ export default function SiteSettingsPage() {
           </FormGroup>
         </div>
 
-        {/* Hero Banner Beranda */}
-        <div className="card p-6 md:p-8 space-y-4">
-          <div className="flex items-center gap-2 pb-3 border-b border-border">
-            <Globe size={18} className="text-primary-dark" />
-            <h2 className="font-bold text-sm text-dark">Teks Hero Banner (Halaman Beranda)</h2>
-          </div>
-
-          <FormGroup label="Judul Utama Hero">
-            <input
-              type="text"
-              className="input-field"
-              value={formData.site_hero_title || ''}
-              onChange={(e) => handleChange('site_hero_title', e.target.value)}
-            />
-          </FormGroup>
-
-          <FormGroup label="Subjudul / Slogan Pelayanan Hero">
-            <textarea
-              rows={2}
-              className="input-field text-xs"
-              value={formData.site_hero_subtitle || ''}
-              onChange={(e) => handleChange('site_hero_subtitle', e.target.value)}
-            />
-          </FormGroup>
-        </div>
-
         {/* Sambutan Pimpinan */}
         <div className="card p-6 md:p-8 space-y-5">
           <div className="flex items-center justify-between pb-3 border-b border-border">
@@ -179,12 +162,20 @@ export default function SiteSettingsPage() {
               Foto Resmi Kepala Kantor
             </label>
             <div className="flex flex-col sm:flex-row items-center gap-5">
-              <div className="w-28 h-36 rounded-xl border-2 border-border overflow-hidden bg-white shadow-sm flex items-center justify-center flex-shrink-0 relative group">
-                {(leaderPhotoPreview || formData.site_welcome_photo) ? (
+              <div
+                className="w-28 h-36 rounded-xl border-2 border-border overflow-hidden shadow-sm flex items-center justify-center flex-shrink-0 relative"
+                style={{
+                  backgroundColor: '#ffffff',
+                  backgroundImage:
+                    'conic-gradient(#f3f0e6 25%, transparent 0 50%, #f3f0e6 0 75%, transparent 0)',
+                  backgroundSize: '16px 16px',
+                }}
+              >
+                {(leaderPhotoPreview || formData.site_welcome_photo_cutout || formData.site_welcome_photo) ? (
                   <img
-                    src={leaderPhotoPreview || formData.site_welcome_photo}
+                    src={leaderPhotoPreview || formData.site_welcome_photo_cutout || formData.site_welcome_photo}
                     alt="Foto Kepala Kantor"
-                    className="w-full h-full object-cover object-top"
+                    className="w-full h-full object-contain"
                   />
                 ) : (
                   <div className="text-center p-2">
@@ -197,7 +188,8 @@ export default function SiteSettingsPage() {
               <div className="flex-1 space-y-2 text-center sm:text-left">
                 <p className="text-xs text-text leading-relaxed">
                   Unggah foto resmi Kepala Kantor dalam format JPG, PNG, WEBP, atau GIF (maks. 5 MB).
-                  Foto ini akan ditampilkan secara otomatis pada <strong>Sambutan Beranda</strong> dan <strong>Profil Instansi</strong>.
+                  Latar foto akan <strong>dihapus otomatis di server</strong> sehingga tampil menyatu
+                  dengan halaman beranda. Foto asli tetap disimpan untuk halaman Profil.
                 </p>
                 <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-1">
                   <label className="btn-secondary text-xs py-2 px-3.5 cursor-pointer inline-flex items-center gap-1.5">
@@ -230,9 +222,32 @@ export default function SiteSettingsPage() {
                     </button>
                   )}
                 </div>
+
+                <label className="inline-flex items-center justify-center sm:justify-start gap-2 text-xs text-text cursor-pointer pt-1">
+                  <input
+                    type="checkbox"
+                    checked={autoRemoveBg}
+                    onChange={(e) => setAutoRemoveBg(e.target.checked)}
+                    className="h-4 w-4 rounded border-border accent-[var(--color-gold-dark)]"
+                  />
+                  Hapus background otomatis saat foto diunggah
+                </label>
+
                 {leaderPhotoFile && (
                   <p className="text-[11px] text-amber-600 font-medium">
                     Foto baru dipilih: {leaderPhotoFile.name} (klik 'Simpan Semua Pengaturan' untuk menerapkan)
+                  </p>
+                )}
+
+                {!leaderPhotoFile && formData.site_welcome_photo && !formData.site_welcome_photo_cutout && (
+                  <p className="text-[11px] text-text">
+                    Foto ini belum memiliki versi transparan. Unggah ulang dengan opsi hapus background
+                    untuk mendapatkan hasil terbaik di beranda.
+                  </p>
+                )}
+                {!leaderPhotoFile && formData.site_welcome_photo_cutout && (
+                  <p className="text-[11px] text-emerald-600 font-medium">
+                    Versi transparan sudah tersedia dan dipakai di beranda.
                   </p>
                 )}
               </div>

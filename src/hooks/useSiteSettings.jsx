@@ -17,6 +17,8 @@ export function SiteSettingsProvider({ children }) {
     site_welcome_name: '[Nama Pimpinan — akan diisi setelah verifikasi]',
     site_welcome_title: '[Jabatan Pimpinan — akan diisi setelah verifikasi]',
     site_welcome_text: 'Selamat datang di website resmi Kementerian Haji dan Umrah Kabupaten Magetan.',
+    site_welcome_photo: '',
+    site_welcome_photo_cutout: '',
     site_footer_text: '© 2025 Kementerian Haji dan Umrah Kabupaten Magetan.',
     site_facebook: '',
     site_instagram: '',

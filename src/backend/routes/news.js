@@ -21,18 +21,20 @@ router.get('/', optionalAuth, async (req, res) => {
     const { category, search } = req.query;
     const { page, limit, offset } = getPagination(req.query, { defaultLimit: 9, maxLimit: 50 });
     const status = req.user ? (req.query.status || 'published') : 'published';
-    let query = `SELECT id, title, slug, excerpt, content, image, category, status, published_at, created_at FROM news WHERE 1=1`;
+    let query = `SELECT n.id, n.title, n.slug, n.excerpt, n.content, n.image, n.category, n.status,
+      n.published_at, n.created_at, u.name AS author_name
+      FROM news n LEFT JOIN users u ON n.created_by = u.id WHERE 1=1`;
     const params = [];
-    if (status !== 'all') { query += ` AND status = ?`; params.push(status); }
-    if (category) { query += ` AND category = ?`; params.push(category); }
-    if (search) { query += ` AND (title LIKE ? OR excerpt LIKE ?)`; params.push(`%${search}%`, `%${search}%`); }
+    if (status !== 'all') { query += ` AND n.status = ?`; params.push(status); }
+    if (category) { query += ` AND n.category = ?`; params.push(category); }
+    if (search) { query += ` AND (n.title LIKE ? OR n.excerpt LIKE ?)`; params.push(`%${search}%`, `%${search}%`); }
     let countQuery = `SELECT COUNT(*) as total FROM news WHERE 1=1`;
     const countParams = [];
     if (status !== 'all') { countQuery += ` AND status = ?`; countParams.push(status); }
     if (category) { countQuery += ` AND category = ?`; countParams.push(category); }
     if (search) { countQuery += ` AND (title LIKE ? OR excerpt LIKE ?)`; countParams.push(`%${search}%`, `%${search}%`); }
     const totalRow = await db.get(countQuery, countParams);
-    query += ` ORDER BY published_at DESC, created_at DESC LIMIT ? OFFSET ?`;
+    query += ` ORDER BY n.published_at DESC, n.created_at DESC LIMIT ? OFFSET ?`;
     params.push(limit, offset);
     const news = await db.all(query, params);
     res.json({ data: news, total: totalRow.total, page, limit, totalPages: Math.ceil(totalRow.total / limit) });

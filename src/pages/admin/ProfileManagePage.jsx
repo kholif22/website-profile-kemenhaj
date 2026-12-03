@@ -97,8 +97,18 @@ export default function ProfileManagePage() {
       if (leaderPhotoFile) {
         const res = await settingsAPI.uploadPhoto('site_welcome_photo', leaderPhotoFile);
         nextData.site_welcome_photo = res.data.url;
-        setFormData((prev) => ({ ...prev, site_welcome_photo: res.data.url }));
-        setSettings((prev) => ({ ...prev, site_welcome_photo: res.data.url }));
+        nextData.site_welcome_photo_cutout = res.data.cutoutUrl || '';
+        setFormData((prev) => ({
+          ...prev,
+          site_welcome_photo: res.data.url,
+          site_welcome_photo_cutout: res.data.cutoutUrl || '',
+        }));
+        setSettings((prev) => ({
+          ...prev,
+          site_welcome_photo: res.data.url,
+          site_welcome_photo_cutout: res.data.cutoutUrl || '',
+        }));
+        if (res.data.warning) toast(res.data.warning, { icon: '⚠️', duration: 6000 });
         setLeaderPhotoFile(null);
       }
 
@@ -118,8 +128,11 @@ export default function ProfileManagePage() {
     setDeletingPhoto(true);
     try {
       await settingsAPI.deletePhoto(photoDeleteKey);
-      setFormData((prev) => ({ ...prev, [photoDeleteKey]: '' }));
-      setSettings((prev) => ({ ...prev, [photoDeleteKey]: '' }));
+      const cleared = photoDeleteKey === 'site_welcome_photo'
+        ? { site_welcome_photo: '', site_welcome_photo_cutout: '' }
+        : { [photoDeleteKey]: '' };
+      setFormData((prev) => ({ ...prev, ...cleared }));
+      setSettings((prev) => ({ ...prev, ...cleared }));
       if (photoDeleteKey === 'profile_office_photo') setOfficePhotoFile(null);
       if (photoDeleteKey === 'site_welcome_photo') setLeaderPhotoFile(null);
       toast.success('Foto berhasil dihapus.');
@@ -382,7 +395,10 @@ export default function ProfileManagePage() {
             </div>
 
             <div className="md:col-span-2 space-y-4">
-              <FormGroup label="Unggah Foto Pimpinan" hint="JPG, PNG, WEBP, atau GIF. Maksimal 5 MB.">
+              <FormGroup
+                label="Unggah Foto Pimpinan"
+                hint="JPG, PNG, WEBP, atau GIF. Maksimal 5 MB. Latar foto dihapus otomatis untuk sambutan beranda; foto asli tetap dipakai di halaman Profil."
+              >
                 <input
                   type="file"
                   accept="image/*"

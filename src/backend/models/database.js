@@ -75,9 +75,17 @@ export async function initializeDatabase() {
     end_date DATE,
     status TEXT NOT NULL DEFAULT 'active' CHECK(status IN ('active','inactive')),
     show_on_home INTEGER NOT NULL DEFAULT 1,
+    image TEXT,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
   )`);
+
+  // Migration: database lama belum punya kolom `image` pada pengumuman.
+  const announcementColumns = await db.all(`PRAGMA table_info(announcements)`);
+  if (!announcementColumns.some((column) => column.name === 'image')) {
+    await db.run(`ALTER TABLE announcements ADD COLUMN image TEXT`);
+    console.log('Migrasi: kolom `image` ditambahkan ke tabel announcements.');
+  }
 
   // Agendas table
   await db.run(`CREATE TABLE IF NOT EXISTS agendas (

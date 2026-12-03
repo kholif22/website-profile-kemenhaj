@@ -4,7 +4,7 @@ import { newsAPI, announcementsAPI } from '../../services/api';
 import { useSEO } from '../../hooks/useSEO';
 import { PageHeader, SectionHeader, LoadingSpinner, EmptyState, Pagination, Badge } from '../../components/ui/index';
 import { formatDate, truncate, stripHtml, categoryClass } from '../../utils/helpers';
-import { Search, Filter, Newspaper, Megaphone, Calendar, ArrowRight } from 'lucide-react';
+import { Search, Filter, Newspaper, Megaphone, Calendar, ArrowRight, AlertTriangle } from 'lucide-react';
 
 const CATEGORIES = [
   'Semua Kategori',
@@ -27,6 +27,7 @@ export default function NewsPage() {
   const [newsList, setNewsList] = useState([]);
   const [announcements, setAnnouncements] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('Semua Kategori');
   const [page, setPage] = useState(1);
@@ -52,6 +53,7 @@ export default function NewsPage() {
 
   const fetchNews = (p = 1, cat = category, q = search) => {
     setLoading(true);
+    setError('');
     const params = {
       page: p,
       limit: 9,
@@ -65,16 +67,31 @@ export default function NewsPage() {
         setNewsList(res.data.data || []);
         setTotalPages(res.data.totalPages || 1);
       })
-      .catch((err) => console.error(err))
+      .catch((err) => {
+        console.error(err);
+        setNewsList([]);
+        setTotalPages(1);
+        setError('Daftar berita gagal dimuat. Periksa koneksi lalu coba lagi.');
+      })
       .finally(() => setLoading(false));
   };
 
   const fetchAnnouncements = () => {
     setLoading(true);
+    setError('');
     announcementsAPI.getAll({ all: 'false' })
       .then((res) => setAnnouncements(res.data || []))
-      .catch((err) => console.error(err))
+      .catch((err) => {
+        console.error(err);
+        setAnnouncements([]);
+        setError('Daftar pengumuman gagal dimuat. Periksa koneksi lalu coba lagi.');
+      })
       .finally(() => setLoading(false));
+  };
+
+  const retryLoad = () => {
+    if (activeTab === 'news') fetchNews(page, category, search);
+    else fetchAnnouncements();
   };
 
   const handleSearchSubmit = (e) => {
@@ -116,7 +133,18 @@ export default function NewsPage() {
           </button>
         </div>
 
-        {activeTab === 'news' ? (
+        {error ? (
+          <div className="rounded-2xl border border-primary/30 bg-white p-8 text-center shadow-card">
+            <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary/15 text-primary-ink">
+              <AlertTriangle size={24} aria-hidden="true" />
+            </span>
+            <h2 className="mt-4 text-base font-bold text-dark">Data gagal dimuat</h2>
+            <p className="mx-auto mt-2 max-w-md text-xs leading-relaxed text-text">{error}</p>
+            <button type="button" onClick={retryLoad} className="btn-primary mt-6 text-xs">
+              Coba Lagi
+            </button>
+          </div>
+        ) : activeTab === 'news' ? (
           <div>
             {/* Search & Category Filter Bar */}
             <div className="card p-4 md:p-6 mb-8">
@@ -231,6 +259,15 @@ export default function NewsPage() {
               <div className="space-y-4">
                 {announcements.map((ann) => (
                   <div key={ann.id} className="rounded-2xl border border-border border-l-4 border-l-primary bg-white p-6 shadow-card">
+                    {ann.image && (
+                      <img
+                        src={ann.image}
+                        alt={ann.title}
+                        loading="lazy"
+                        decoding="async"
+                        className="mb-4 h-44 w-full rounded-xl object-cover"
+                      />
+                    )}
                     <div className="mb-2 flex flex-wrap items-center justify-between gap-4">
                       <div className="flex items-center gap-2">
                         <span className="badge badge-warning text-xs">Penting</span>

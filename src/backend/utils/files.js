@@ -1,4 +1,5 @@
 import { unlink } from 'fs/promises';
+import { setTimeout as delay } from 'timers/promises';
 import path from 'path';
 import { uploadsDir } from '../config/paths.js';
 
@@ -11,11 +12,21 @@ export async function removeUploadedFile(publicPath) {
   const filename = path.basename(publicPath);
   if (!filename || filename === '.' || filename === '..') return;
 
-  try {
-    await unlink(path.join(uploadsDir, filename));
-  } catch (err) {
-    if (err.code !== 'ENOENT') {
+  // Windows kadang masih mengunci file sesaat setelah diproses sharp/antivirus.
+  // Coba ulang sebentar agar berkas tidak tertinggal.
+  for (let attempt = 0; attempt < 5; attempt += 1) {
+    try {
+      await unlink(path.join(uploadsDir, filename));
+      return;
+    } catch (err) {
+      if (err.code === 'ENOENT') return;
+      const retryable = err.code === 'EBUSY' || err.code === 'EPERM';
+      if (retryable && attempt < 4) {
+        await delay(120 * (attempt + 1));
+        continue;
+      }
       console.error('Gagal menghapus berkas upload:', err.message);
+      return;
     }
   }
 }

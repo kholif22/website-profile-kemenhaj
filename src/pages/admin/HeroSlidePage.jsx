@@ -147,7 +147,7 @@ export default function HeroSlidePage() {
           <div>
             <h2 className="font-bold text-sm text-dark">Daftar Slide</h2>
             <p className="text-[11px] text-text">
-              Slide aktif akan tampil otomatis setiap ±6 detik. Sarankan 3–6 foto dengan ukuran lanskap.
+              Slide aktif tampil otomatis setiap ±6 detik. Semua foto dipotong otomatis ke rasio 16:5 (1920×600 px).
             </p>
           </div>
         </div>
@@ -169,7 +169,7 @@ export default function HeroSlidePage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 mt-5">
             {slides.map((slide) => (
               <div key={slide.id} className="rounded-xl border border-border overflow-hidden bg-white flex flex-col">
-                <div className="relative aspect-video bg-theme-light">
+                <div className="relative aspect-[16/5] bg-theme-light">
                   <img
                     src={slide.image}
                     alt={slide.alt_text || 'Foto slider beranda'}
@@ -224,17 +224,19 @@ export default function HeroSlidePage() {
         size="md"
       >
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="w-full aspect-video rounded-xl border border-border bg-theme-light overflow-hidden flex items-center justify-center">
+          <div className="w-full aspect-[16/5] overflow-hidden rounded-xl border border-border bg-theme-light">
             {(imagePreview || editing?.image) ? (
               <img
                 src={imagePreview || editing.image}
                 alt="Pratinjau foto slide"
-                className="w-full h-full object-cover"
+                className="h-full w-full object-cover"
               />
             ) : (
-              <div className="text-center text-text-light px-4">
-                <ImagePlus size={36} className="mx-auto mb-2 opacity-50" />
-                <p className="text-xs">Pratinjau foto slide</p>
+              <div className="flex h-full w-full items-center justify-center text-center text-text-light">
+                <div className="px-4">
+                  <ImagePlus size={36} className="mx-auto mb-2 opacity-50" />
+                  <p className="text-xs">Pratinjau foto slide 16:5</p>
+                </div>
               </div>
             )}
           </div>
@@ -242,7 +244,7 @@ export default function HeroSlidePage() {
           <FormGroup
             label={editing ? 'Ganti Foto Slide' : 'Foto Slide'}
             required={!editing}
-            hint="JPG, PNG, WEBP, atau GIF. Maksimal 5 MB. Gunakan foto lanskap agar tampil optimal."
+            hint="JPG, PNG, WEBP, atau GIF. Maksimal 5 MB. Foto otomatis dipotong ke 16:5 (1920×600 px); area terpenting dipertahankan."
           >
             <input
               type="file"

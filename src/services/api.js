@@ -48,10 +48,12 @@ export const authAPI = {
 export const settingsAPI = {
   getAll: () => api.get('/settings'),
   update: (data) => api.put('/settings', data),
-  uploadPhoto: (key, file) => {
+  uploadPhoto: (key, file, options = {}) => {
     const formData = new FormData();
     formData.append('key', key);
     formData.append('photo', file);
+    // Default aktif: foto kepala kantor diproses agar latarnya transparan.
+    formData.append('remove_bg', options.removeBg === false ? '0' : '1');
     return api.post('/settings/photo', formData, { headers: { 'Content-Type': 'multipart/form-data' } });
   },
   deletePhoto: (key) => api.delete(`/settings/photo/${key}`),
@@ -93,8 +95,12 @@ export const newsAPI = {
 // ============================================================
 export const announcementsAPI = {
   getAll: (params) => api.get('/announcements', { params }),
-  create: (data) => api.post('/announcements', data),
-  update: (id, data) => api.put(`/announcements/${id}`, data),
+  create: (formData) => api.post('/announcements', formData, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  }),
+  update: (id, formData) => api.put(`/announcements/${id}`, formData, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  }),
   delete: (id) => api.delete(`/announcements/${id}`),
 };
 
